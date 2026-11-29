@@ -55,8 +55,8 @@
     "source": "ข่าวหุ้น 143"
   },
   "SHOP": {
-    "mention_count": 4,
-    "last_seen": "2026-11-03T01:00:00",
+    "mention_count": 6,
+    "last_seen": "2026-11-29T02:53:11.180509",
     "source": "ข่าวหุ้น 143"
   },
   "LLY": {
@@ -150,8 +150,8 @@
   },
   "AMZN": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-11-27T14:41:48.261272",
-    "mention_count": 26,
+    "last_seen": "2026-11-29T02:53:11.180509",
+    "mention_count": 28,
     "source": "ข่าวหุ้น 143"
   },
   "NVDA": {
@@ -1249,6 +1249,30 @@
   "OCC": {
     "first_seen": "2026-11-28T11:56:58.670958",
     "last_seen": "2026-11-28T11:56:58.670958",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "AFRM": {
+    "first_seen": "2026-11-29T02:53:09.169510",
+    "last_seen": "2026-11-29T02:53:11.180509",
+    "mention_count": 2,
+    "source": "channel_143"
+  },
+  "PYPL": {
+    "first_seen": "2026-11-29T02:53:11.180509",
+    "last_seen": "2026-11-29T02:53:11.180509",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "MA": {
+    "first_seen": "2026-11-29T02:53:11.180509",
+    "last_seen": "2026-11-29T02:53:11.180509",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "BNPL": {
+    "first_seen": "2026-11-29T02:53:11.180509",
+    "last_seen": "2026-11-29T02:53:11.180509",
     "mention_count": 1,
     "source": "channel_143"
   }
