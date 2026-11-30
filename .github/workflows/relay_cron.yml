@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
-      - run: pip install --quiet telethon requests pillow
+      - run: pip install --quiet --upgrade telethon requests pillow
       - name: Run 27-Min Continuous 60s Poll Loop
         env:
           TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
