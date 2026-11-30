@@ -92,21 +92,28 @@ async def run_cron_cycle(loop_count: int = 1, interval_sec: int = 60):
     for iteration in range(max(1, loop_count)):
         if not client.is_connected():
             await client.connect()
-        # Fetch recent DEST messages for deduplication against local real-time relay
+        # Fetch recent DEST messages for deduplication (resilient to Telethon TypeNotFoundError)
         dest_texts = []
-        async for dm in client.iter_messages(DEST_CHAT_ID, limit=60):
-            txt = get_message_full_text(dm) or ""
-            if txt:
-                dest_texts.append(txt)
+        try:
+            async for dm in client.iter_messages(DEST_CHAT_ID, limit=60):
+                txt = get_message_full_text(dm) or ""
+                if txt:
+                    dest_texts.append(txt)
+        except Exception as e:
+            logger.warning(f"⚠️ Transient error reading DEST history (continuing): {type(e).__name__}: {e}")
 
         # Fetch new SOURCE messages since max_seen_id
         new_msgs = []
-        if max_seen_id > 0:
-            async for m in client.iter_messages(SOURCE_CHAT_ID, min_id=max_seen_id, limit=100):
-                new_msgs.append(m)
-        else:
-            async for m in client.iter_messages(SOURCE_CHAT_ID, limit=15):
-                new_msgs.append(m)
+        try:
+            if max_seen_id > 0:
+                async for m in client.iter_messages(SOURCE_CHAT_ID, min_id=max_seen_id, limit=100):
+                    new_msgs.append(m)
+            else:
+                async for m in client.iter_messages(SOURCE_CHAT_ID, limit=15):
+                    new_msgs.append(m)
+        except Exception as e:
+            logger.warning(f"⚠️ Transient error reading SOURCE history (will retry next tick): {type(e).__name__}: {e}")
+            new_msgs = []
 
         if new_msgs:
             new_msgs.reverse()  # chronological order
