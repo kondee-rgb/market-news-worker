@@ -132,8 +132,8 @@
   },
   "AMD": {
     "first_seen": "2026-11-03T01:16:07.583541",
-    "last_seen": "2026-11-25T05:40:23.410295",
-    "mention_count": 28,
+    "last_seen": "2026-11-30T04:22:20.606822",
+    "mention_count": 30,
     "source": "ข่าวหุ้น 143"
   },
   "PLTR": {
@@ -150,14 +150,14 @@
   },
   "AMZN": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-11-29T02:53:11.180509",
-    "mention_count": 28,
+    "last_seen": "2026-11-30T04:22:20.606822",
+    "mention_count": 31,
     "source": "ข่าวหุ้น 143"
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-11-28T11:34:09.078189",
-    "mention_count": 88,
+    "last_seen": "2026-11-30T04:22:20.606822",
+    "mention_count": 90,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -240,8 +240,8 @@
   },
   "EL": {
     "first_seen": "2026-11-03T01:16:07.693617",
-    "last_seen": "2026-11-03T01:52:18.617837",
-    "mention_count": 6,
+    "last_seen": "2026-11-30T04:24:24.516532",
+    "mention_count": 7,
     "source": "ข่าวหุ้น 143"
   },
   "CRWV": {
@@ -300,8 +300,8 @@
   },
   "MU": {
     "first_seen": "2026-11-05T17:44:42.563290",
-    "last_seen": "2026-11-27T23:23:51.000242",
-    "mention_count": 19,
+    "last_seen": "2026-11-30T04:22:20.606822",
+    "mention_count": 21,
     "source": "ข่าวหุ้น 143"
   },
   "ENPH": {
@@ -576,8 +576,8 @@
   },
   "TSM": {
     "first_seen": "2026-11-22T17:21:29.451159",
-    "last_seen": "2026-11-27T09:48:57.378480",
-    "mention_count": 3,
+    "last_seen": "2026-11-30T04:22:20.606822",
+    "mention_count": 5,
     "source": "ข่าวหุ้น 143"
   },
   "BA": {
@@ -648,8 +648,8 @@
   },
   "NFP": {
     "first_seen": "2026-11-22T17:23:14.997836",
-    "last_seen": "2026-11-27T23:23:51.000242",
-    "mention_count": 6,
+    "last_seen": "2026-11-30T04:18:09.271869",
+    "mention_count": 7,
     "source": "ข่าวหุ้น 143"
   },
   "YTM": {
@@ -1273,6 +1273,18 @@
   "BNPL": {
     "first_seen": "2026-11-29T02:53:11.180509",
     "last_seen": "2026-11-29T02:53:11.180509",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "NNE": {
+    "first_seen": "2026-11-30T04:24:24.516532",
+    "last_seen": "2026-11-30T04:24:24.516532",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "RBRK": {
+    "first_seen": "2026-11-30T04:24:24.516532",
+    "last_seen": "2026-11-30T04:24:24.516532",
     "mention_count": 1,
     "source": "channel_143"
   }
