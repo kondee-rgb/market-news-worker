@@ -5,8 +5,8 @@
     "source": "ข่าวหุ้น 143"
   },
   "CRWD": {
-    "mention_count": 11,
-    "last_seen": "2026-11-19T15:23:37.833811",
+    "mention_count": 13,
+    "last_seen": "2026-12-01T10:21:31.029238",
     "source": "ข่าวหุ้น 143"
   },
   "SMCI": {
@@ -156,8 +156,8 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-01T09:18:52.730823",
-    "mention_count": 101,
+    "last_seen": "2026-12-01T10:18:19.985219",
+    "mention_count": 106,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -222,8 +222,8 @@
   },
   "TMUS": {
     "first_seen": "2026-11-03T01:16:07.693617",
-    "last_seen": "2026-11-25T09:48:15.271247",
-    "mention_count": 6,
+    "last_seen": "2026-12-01T10:21:31.029238",
+    "mention_count": 8,
     "source": "ข่าวหุ้น 143"
   },
   "TSEM": {
@@ -378,8 +378,8 @@
   },
   "SPCX": {
     "first_seen": "2026-11-05T17:44:42.595825",
-    "last_seen": "2026-11-30T12:56:56.374348",
-    "mention_count": 15,
+    "last_seen": "2026-12-01T10:21:31.029238",
+    "mention_count": 16,
     "source": "ข่าวหุ้น 143"
   },
   "SWKS": {
@@ -756,8 +756,8 @@
   },
   "HPE": {
     "first_seen": "2026-11-22T17:26:29.610251",
-    "last_seen": "2026-11-25T05:40:23.410295",
-    "mention_count": 4,
+    "last_seen": "2026-12-01T10:21:31.029238",
+    "mention_count": 5,
     "source": "ข่าวหุ้น 143"
   },
   "HPQ": {
@@ -906,8 +906,8 @@
   },
   "NOK": {
     "first_seen": "2026-11-25T05:40:30.399472",
-    "last_seen": "2026-11-25T05:40:30.399472",
-    "mention_count": 1,
+    "last_seen": "2026-12-01T10:21:31.029238",
+    "mention_count": 3,
     "source": "channel_143"
   },
   "MMF": {
@@ -1429,6 +1429,30 @@
   "SET": {
     "first_seen": "2026-12-01T09:04:47.231450",
     "last_seen": "2026-12-01T09:04:47.231450",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "NVAQC": {
+    "first_seen": "2026-12-01T10:05:51.296081",
+    "last_seen": "2026-12-01T10:05:51.296081",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "INFQ": {
+    "first_seen": "2026-12-01T10:05:51.296081",
+    "last_seen": "2026-12-01T10:21:31.029238",
+    "mention_count": 2,
+    "source": "channel_143"
+  },
+  "NDAA": {
+    "first_seen": "2026-12-01T10:15:10.013626",
+    "last_seen": "2026-12-01T10:15:10.013626",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "NEC": {
+    "first_seen": "2026-12-01T10:16:13.388505",
+    "last_seen": "2026-12-01T10:16:13.388505",
     "mention_count": 1,
     "source": "channel_143"
   }
