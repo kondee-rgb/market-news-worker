@@ -156,8 +156,8 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-01T15:07:15.309578",
-    "mention_count": 110,
+    "last_seen": "2026-12-01T16:03:28.117391",
+    "mention_count": 111,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -300,8 +300,8 @@
   },
   "MU": {
     "first_seen": "2026-11-05T17:44:42.563290",
-    "last_seen": "2026-12-01T11:02:14.425756",
-    "mention_count": 27,
+    "last_seen": "2026-12-01T16:03:28.117391",
+    "mention_count": 29,
     "source": "ข่าวหุ้น 143"
   },
   "ENPH": {
@@ -426,8 +426,8 @@
   },
   "SCA": {
     "first_seen": "2026-11-19T15:22:58.326096",
-    "last_seen": "2026-11-19T15:22:58.326096",
-    "mention_count": 1,
+    "last_seen": "2026-12-01T16:03:28.117391",
+    "mention_count": 2,
     "source": "ข่าวหุ้น 143"
   },
   "NYT": {
@@ -942,14 +942,14 @@
   },
   "SNDK": {
     "first_seen": "2026-11-25T12:20:12.074346",
-    "last_seen": "2026-12-01T11:02:14.425756",
-    "mention_count": 6,
+    "last_seen": "2026-12-01T16:03:28.117391",
+    "mention_count": 7,
     "source": "channel_143"
   },
   "STX": {
     "first_seen": "2026-11-25T12:20:12.074346",
-    "last_seen": "2026-12-01T11:02:14.425756",
-    "mention_count": 5,
+    "last_seen": "2026-12-01T16:03:28.117391",
+    "mention_count": 6,
     "source": "channel_143"
   },
   "RTY": {
@@ -960,8 +960,8 @@
   },
   "WDC": {
     "first_seen": "2026-11-25T12:20:12.074346",
-    "last_seen": "2026-12-01T11:02:14.425756",
-    "mention_count": 5,
+    "last_seen": "2026-12-01T16:03:28.117391",
+    "mention_count": 6,
     "source": "channel_143"
   },
   "MSS": {
