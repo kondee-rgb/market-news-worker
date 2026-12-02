@@ -144,8 +144,8 @@
   },
   "MSFT": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-01T18:45:05.441022",
-    "mention_count": 26,
+    "last_seen": "2026-12-02T14:48:09.962435",
+    "mention_count": 27,
     "source": "ข่าวหุ้น 143"
   },
   "AMZN": {
@@ -156,8 +156,8 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-02T14:02:26.922734",
-    "mention_count": 118,
+    "last_seen": "2026-12-02T14:48:09.962435",
+    "mention_count": 119,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -294,8 +294,8 @@
   },
   "ASML": {
     "first_seen": "2026-11-03T01:52:18.470606",
-    "last_seen": "2026-11-03T01:52:18.470606",
-    "mention_count": 1,
+    "last_seen": "2026-12-02T14:48:09.962435",
+    "mention_count": 2,
     "source": "ข่าวหุ้น 143"
   },
   "MU": {
@@ -1549,6 +1549,18 @@
   "EGA": {
     "first_seen": "2026-12-02T08:06:11.293152",
     "last_seen": "2026-12-02T08:06:11.293152",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "SALP": {
+    "first_seen": "2026-12-02T14:47:05.904570",
+    "last_seen": "2026-12-02T14:48:09.962435",
+    "mention_count": 2,
+    "source": "channel_143"
+  },
+  "RSI": {
+    "first_seen": "2026-12-02T14:48:09.962435",
+    "last_seen": "2026-12-02T14:48:09.962435",
     "mention_count": 1,
     "source": "channel_143"
   }
