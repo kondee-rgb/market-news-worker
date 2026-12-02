@@ -15,8 +15,8 @@
     "source": "ข่าวหุ้น 143"
   },
   "MRVL": {
-    "mention_count": 23,
-    "last_seen": "2026-12-01T21:10:21.431911",
+    "mention_count": 25,
+    "last_seen": "2026-12-02T04:51:04.851468",
     "source": "ข่าวหุ้น 143"
   },
   "ARM": {
@@ -65,8 +65,8 @@
     "source": "ข่าวหุ้น 143"
   },
   "LITE": {
-    "mention_count": 12,
-    "last_seen": "2026-11-03T01:52:18.591268",
+    "mention_count": 14,
+    "last_seen": "2026-12-02T04:51:04.851468",
     "source": "ข่าวหุ้น 143"
   },
   "QCOM": {
@@ -156,8 +156,8 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-01T18:45:05.441022",
-    "mention_count": 113,
+    "last_seen": "2026-12-02T04:51:04.851468",
+    "mention_count": 114,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -402,8 +402,8 @@
   },
   "AVGO": {
     "first_seen": "2026-11-14T03:42:48.748957",
-    "last_seen": "2026-11-27T23:23:51.000242",
-    "mention_count": 13,
+    "last_seen": "2026-12-02T04:51:04.851468",
+    "mention_count": 14,
     "source": "ข่าวหุ้น 143"
   },
   "ECB": {
@@ -618,8 +618,8 @@
   },
   "COHR": {
     "first_seen": "2026-11-22T17:22:16.878068",
-    "last_seen": "2026-11-22T17:22:16.878068",
-    "mention_count": 1,
+    "last_seen": "2026-12-02T04:51:04.851468",
+    "mention_count": 2,
     "source": "ข่าวหุ้น 143"
   },
   "CI": {
@@ -1531,6 +1531,12 @@
   "ARES": {
     "first_seen": "2026-12-01T11:57:14.318810",
     "last_seen": "2026-12-01T11:57:14.318810",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "TAM": {
+    "first_seen": "2026-12-02T04:51:04.851468",
+    "last_seen": "2026-12-02T04:51:04.851468",
     "mention_count": 1,
     "source": "channel_143"
   }
