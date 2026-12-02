@@ -144,8 +144,8 @@
   },
   "MSFT": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-02T14:48:09.962435",
-    "mention_count": 27,
+    "last_seen": "2026-12-02T21:10:33.065676",
+    "mention_count": 28,
     "source": "ข่าวหุ้น 143"
   },
   "AMZN": {
@@ -1158,14 +1158,14 @@
   },
   "CRM": {
     "first_seen": "2026-11-27T09:49:03.711953",
-    "last_seen": "2026-12-02T09:46:42.331298",
-    "mention_count": 3,
+    "last_seen": "2026-12-02T21:06:24.710275",
+    "mention_count": 5,
     "source": "channel_143"
   },
   "SNOW": {
     "first_seen": "2026-11-27T09:49:03.711953",
-    "last_seen": "2026-12-02T09:46:42.331298",
-    "mention_count": 3,
+    "last_seen": "2026-12-02T21:10:33.065676",
+    "mention_count": 5,
     "source": "channel_143"
   },
   "HLN": {
@@ -1561,6 +1561,18 @@
   "RSI": {
     "first_seen": "2026-12-02T14:48:09.962435",
     "last_seen": "2026-12-02T14:48:09.962435",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "NRR": {
+    "first_seen": "2026-12-02T21:10:33.065676",
+    "last_seen": "2026-12-02T21:10:33.065676",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "GAAP": {
+    "first_seen": "2026-12-02T21:10:33.065676",
+    "last_seen": "2026-12-02T21:10:33.065676",
     "mention_count": 1,
     "source": "channel_143"
   }
