@@ -15,8 +15,8 @@
     "source": "ข่าวหุ้น 143"
   },
   "MRVL": {
-    "mention_count": 25,
-    "last_seen": "2026-12-02T04:51:04.851468",
+    "mention_count": 26,
+    "last_seen": "2026-12-02T09:46:42.331298",
     "source": "ข่าวหุ้น 143"
   },
   "ARM": {
@@ -942,8 +942,8 @@
   },
   "SNDK": {
     "first_seen": "2026-11-25T12:20:12.074346",
-    "last_seen": "2026-12-01T16:03:28.117391",
-    "mention_count": 7,
+    "last_seen": "2026-12-02T09:46:42.331298",
+    "mention_count": 8,
     "source": "channel_143"
   },
   "STX": {
@@ -996,8 +996,8 @@
   },
   "LRCX": {
     "first_seen": "2026-11-25T23:02:39.574328",
-    "last_seen": "2026-11-25T23:02:39.574328",
-    "mention_count": 1,
+    "last_seen": "2026-12-02T09:46:42.331298",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "HUMN": {
@@ -1158,14 +1158,14 @@
   },
   "CRM": {
     "first_seen": "2026-11-27T09:49:03.711953",
-    "last_seen": "2026-11-27T14:41:48.261272",
-    "mention_count": 2,
+    "last_seen": "2026-12-02T09:46:42.331298",
+    "mention_count": 3,
     "source": "channel_143"
   },
   "SNOW": {
     "first_seen": "2026-11-27T09:49:03.711953",
-    "last_seen": "2026-11-27T14:41:48.261272",
-    "mention_count": 2,
+    "last_seen": "2026-12-02T09:46:42.331298",
+    "mention_count": 3,
     "source": "channel_143"
   },
   "HLN": {
