@@ -1,12 +1,12 @@
 {
   "FTNT": {
-    "mention_count": 25,
-    "last_seen": "2026-11-19T15:23:37.833811",
+    "mention_count": 26,
+    "last_seen": "2026-12-03T09:43:10.545397",
     "source": "ข่าวหุ้น 143"
   },
   "CRWD": {
-    "mention_count": 14,
-    "last_seen": "2026-12-01T11:57:14.318810",
+    "mention_count": 15,
+    "last_seen": "2026-12-03T09:43:10.545397",
     "source": "ข่าวหุ้น 143"
   },
   "SMCI": {
@@ -25,8 +25,8 @@
     "source": "ข่าวหุ้น 143"
   },
   "NET": {
-    "mention_count": 4,
-    "last_seen": "2026-11-03T01:00:00",
+    "mention_count": 5,
+    "last_seen": "2026-12-03T09:43:10.545397",
     "source": "ข่าวหุ้น 143"
   },
   "UBER": {
@@ -372,8 +372,8 @@
   },
   "RIOT": {
     "first_seen": "2026-11-05T17:44:42.595825",
-    "last_seen": "2026-11-26T12:50:25.988942",
-    "mention_count": 2,
+    "last_seen": "2026-12-03T09:43:10.545397",
+    "mention_count": 3,
     "source": "ข่าวหุ้น 143"
   },
   "SPCX": {
@@ -546,8 +546,8 @@
   },
   "PANW": {
     "first_seen": "2026-11-19T15:23:37.833811",
-    "last_seen": "2026-12-01T11:57:14.318810",
-    "mention_count": 3,
+    "last_seen": "2026-12-03T09:43:10.545397",
+    "mention_count": 4,
     "source": "ข่าวหุ้น 143"
   },
   "LOW": {
@@ -1440,8 +1440,8 @@
   },
   "INFQ": {
     "first_seen": "2026-12-01T10:05:51.296081",
-    "last_seen": "2026-12-01T10:21:31.029238",
-    "mention_count": 2,
+    "last_seen": "2026-12-03T09:43:10.545397",
+    "mention_count": 3,
     "source": "channel_143"
   },
   "NDAA": {
@@ -1573,6 +1573,54 @@
   "GAAP": {
     "first_seen": "2026-12-02T21:10:33.065676",
     "last_seen": "2026-12-02T21:10:33.065676",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "PQC": {
+    "first_seen": "2026-12-03T09:43:08.595978",
+    "last_seen": "2026-12-03T09:43:08.595978",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "IONQ": {
+    "first_seen": "2026-12-03T09:43:10.545397",
+    "last_seen": "2026-12-03T09:43:10.545397",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "MSTR": {
+    "first_seen": "2026-12-03T09:43:10.545397",
+    "last_seen": "2026-12-03T09:43:10.545397",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "RGTI": {
+    "first_seen": "2026-12-03T09:43:10.545397",
+    "last_seen": "2026-12-03T09:43:10.545397",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "QBTS": {
+    "first_seen": "2026-12-03T09:43:10.545397",
+    "last_seen": "2026-12-03T09:43:10.545397",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "MARA": {
+    "first_seen": "2026-12-03T09:43:10.545397",
+    "last_seen": "2026-12-03T09:43:10.545397",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "NIST": {
+    "first_seen": "2026-12-03T09:43:10.545397",
+    "last_seen": "2026-12-03T09:43:10.545397",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "COIN": {
+    "first_seen": "2026-12-03T09:43:10.545397",
+    "last_seen": "2026-12-03T09:43:10.545397",
     "mention_count": 1,
     "source": "channel_143"
   }
