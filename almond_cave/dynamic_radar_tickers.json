@@ -1596,14 +1596,14 @@
   },
   "RGTI": {
     "first_seen": "2026-12-03T09:43:10.545397",
-    "last_seen": "2026-12-03T09:43:10.545397",
-    "mention_count": 1,
+    "last_seen": "2026-12-03T10:01:49.773420",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "QBTS": {
     "first_seen": "2026-12-03T09:43:10.545397",
-    "last_seen": "2026-12-03T09:43:10.545397",
-    "mention_count": 1,
+    "last_seen": "2026-12-03T10:01:49.773420",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "MARA": {
@@ -1620,8 +1620,8 @@
   },
   "COIN": {
     "first_seen": "2026-12-03T09:43:10.545397",
-    "last_seen": "2026-12-03T09:43:10.545397",
-    "mention_count": 1,
+    "last_seen": "2026-12-03T10:01:49.773420",
+    "mention_count": 2,
     "source": "channel_143"
   }
 }
