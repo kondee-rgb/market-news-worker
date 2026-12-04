@@ -168,8 +168,9 @@ def strip_quoted_text(text: str) -> str:
 
 def is_mentioning_other_members(text: str) -> tuple[bool, str]:
     """Check if text addresses or mentions other chat members (ignoring quoted speech)."""
-    # 1. Telegram username mention e.g. @username
-    if re.search(r"@\w{3,}", text):
+    # 1. Telegram username mention e.g. @username (exempt social handles like X (Twitter): @handle)
+    text_no_social = re.sub(r"(?i)(?:X\s*\(Twitter\)|Twitter|X)\s*:\s*@\w+", "", text)
+    if re.search(r"@\w{3,}", text_no_social):
         return True, "Contains Telegram @username mention"
 
     unquoted = strip_quoted_text(text)
