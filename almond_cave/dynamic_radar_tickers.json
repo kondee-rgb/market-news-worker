@@ -10,8 +10,8 @@
     "source": "ข่าวหุ้น 143"
   },
   "SMCI": {
-    "mention_count": 9,
-    "last_seen": "2026-11-30T18:18:57.036996",
+    "mention_count": 10,
+    "last_seen": "2026-12-04T21:56:06.321115",
     "source": "ข่าวหุ้น 143"
   },
   "MRVL": {
@@ -156,8 +156,8 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-04T16:48:05.923153",
-    "mention_count": 137,
+    "last_seen": "2026-12-04T21:56:04.347415",
+    "mention_count": 139,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -1706,6 +1706,12 @@
     "first_seen": "2026-12-04T19:10:35.363557",
     "last_seen": "2026-12-04T19:10:35.363557",
     "mention_count": 1,
+    "source": "channel_143"
+  },
+  "ICFR": {
+    "first_seen": "2026-12-04T21:56:04.347415",
+    "last_seen": "2026-12-04T21:56:06.321115",
+    "mention_count": 2,
     "source": "channel_143"
   }
 }
