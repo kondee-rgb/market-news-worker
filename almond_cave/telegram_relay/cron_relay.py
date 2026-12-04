@@ -148,8 +148,12 @@ async def run_cron_cycle(loop_count: int = 1, interval_sec: int = 60):
                     logger.info(f"🚫 [Filter Skip] SRC {m.id}")
                     continue
 
-                # Deduplicate against DEST messages (use 65-char probe so generic openings don't collide)
-                lines = [ln.strip() for ln in (cleaned_text or "").splitlines() if len(ln.strip()) >= 12]
+                # Deduplicate against DEST messages (ignore separator lines like ━━━ so they don't collide)
+                lines = [
+                    ln.strip()
+                    for ln in (cleaned_text or "").splitlines()
+                    if len(ln.strip()) >= 12 and not set(ln.strip()).issubset({"━", "─", "-", "=", "*", " "})
+                ]
                 probe = lines[0][:65] if lines else (cleaned_text or "")[:65]
                 if probe and any(probe in dt for dt in dest_texts):
                     logger.info(f"⏭️ [Dedup Skip] SRC {m.id}")
