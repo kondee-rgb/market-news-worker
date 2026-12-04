@@ -156,8 +156,8 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-04T14:08:10.245200",
-    "mention_count": 136,
+    "last_seen": "2026-12-04T16:48:05.923153",
+    "mention_count": 137,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -1578,8 +1578,8 @@
   },
   "PQC": {
     "first_seen": "2026-12-03T09:43:08.595978",
-    "last_seen": "2026-12-04T07:54:36.032412",
-    "mention_count": 2,
+    "last_seen": "2026-12-04T16:48:05.923153",
+    "mention_count": 3,
     "source": "channel_143"
   },
   "IONQ": {
@@ -1687,6 +1687,12 @@
   "QUBT": {
     "first_seen": "2026-12-04T07:54:36.032412",
     "last_seen": "2026-12-04T07:54:36.032412",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "IBM": {
+    "first_seen": "2026-12-04T16:48:05.923153",
+    "last_seen": "2026-12-04T16:48:05.923153",
     "mention_count": 1,
     "source": "channel_143"
   }
