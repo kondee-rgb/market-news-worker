@@ -1,12 +1,12 @@
 {
   "FTNT": {
-    "mention_count": 28,
-    "last_seen": "2026-12-04T19:10:35.363557",
+    "mention_count": 29,
+    "last_seen": "2026-12-05T17:49:12.273198",
     "source": "ข่าวหุ้น 143"
   },
   "CRWD": {
-    "mention_count": 17,
-    "last_seen": "2026-12-04T19:10:35.363557",
+    "mention_count": 18,
+    "last_seen": "2026-12-05T17:49:12.273198",
     "source": "ข่าวหุ้น 143"
   },
   "SMCI": {
@@ -25,8 +25,8 @@
     "source": "ข่าวหุ้น 143"
   },
   "NET": {
-    "mention_count": 7,
-    "last_seen": "2026-12-04T19:10:35.363557",
+    "mention_count": 8,
+    "last_seen": "2026-12-05T17:49:12.273198",
     "source": "ข่าวหุ้น 143"
   },
   "UBER": {
@@ -546,8 +546,8 @@
   },
   "PANW": {
     "first_seen": "2026-11-19T15:23:37.833811",
-    "last_seen": "2026-12-04T19:10:35.363557",
-    "mention_count": 6,
+    "last_seen": "2026-12-05T17:49:12.273198",
+    "mention_count": 7,
     "source": "ข่าวหุ้น 143"
   },
   "LOW": {
@@ -1614,8 +1614,8 @@
   },
   "NIST": {
     "first_seen": "2026-12-03T09:43:10.545397",
-    "last_seen": "2026-12-03T09:43:10.545397",
-    "mention_count": 1,
+    "last_seen": "2026-12-05T17:49:12.273198",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "COIN": {
@@ -1674,8 +1674,8 @@
   },
   "ZS": {
     "first_seen": "2026-12-04T07:54:36.032412",
-    "last_seen": "2026-12-04T19:10:35.363557",
-    "mention_count": 2,
+    "last_seen": "2026-12-05T17:49:12.273198",
+    "mention_count": 3,
     "source": "channel_143"
   },
   "ECC": {
@@ -1692,8 +1692,8 @@
   },
   "IBM": {
     "first_seen": "2026-12-04T16:48:05.923153",
-    "last_seen": "2026-12-04T19:10:35.363557",
-    "mention_count": 2,
+    "last_seen": "2026-12-05T17:49:12.273198",
+    "mention_count": 3,
     "source": "channel_143"
   },
   "TCEQ": {
