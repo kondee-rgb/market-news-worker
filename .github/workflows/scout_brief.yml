@@ -26,12 +26,10 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-thai-tlwg
           pip install --quiet requests yfinance pandas numpy beautifulsoup4 pillow
-      - name: Run Scout Dispatcher
+      - name: Run Scout Dispatcher (DM Only - Portfolio & Technical Radar)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
-          DEST_CHAT_ID: ${{ secrets.DEST_CHAT_ID }}
         run: python -u almond_cave/scout_dispatcher.py auto
       - name: Check Scheduled 3h Financial Digest (BKK)
         env:
