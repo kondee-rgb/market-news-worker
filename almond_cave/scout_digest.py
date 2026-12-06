@@ -151,7 +151,7 @@ def collect_market_snapshot(now_bkk: datetime) -> dict:
         "Nasdaq": "^IXIC",
         "S&P 500 Futures": "ES=F",
         "Nasdaq 100 Futures": "NQ=F",
-        "US 2Y Yield": "2YY=F",
+        "US 2Y Treasury Futures": "ZT=F",
         "US 10Y Yield": "^TNX",
         "DXY (US Dollar)": "DX-Y.NYB",
         "Gold (WTI/Comex)": "GC=F",
@@ -453,7 +453,15 @@ def generate_digest_with_gemini(
         "news_candidates": news_items[:35],
     }
 
-    models = ["gemini-2.5-flash", "gemini-2.0-flash"]
+    models = [
+        "gemini-3.8-flash",
+        "gemini-3.7-flash",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "gemini-flash-latest",
+    ]
     last_err = None
     for model in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
@@ -470,38 +478,43 @@ def generate_digest_with_gemini(
                 "maxOutputTokens": 4096,
             },
         }
-        try:
-            r = requests.post(url, json=body, timeout=90)
-            if r.status_code != 200:
-                last_err = f"{model} HTTP {r.status_code}: {r.text[:300]}"
-                continue
-            data = r.json()
-            cands = data.get("candidates") or []
-            if not cands:
-                last_err = f"{model} empty candidates"
-                continue
-            parts = cands[0].get("content", {}).get("parts") or []
-            full_text = "".join(p.get("text", "") for p in parts).strip()
-            if not full_text:
-                last_err = f"{model} empty text"
-                continue
+        for attempt in range(2):
+            try:
+                r = requests.post(url, json=body, timeout=90)
+                if r.status_code in (429, 503) and attempt == 0:
+                    time.sleep(3)
+                    continue
+                if r.status_code != 200:
+                    last_err = f"{model} HTTP {r.status_code}: {r.text[:250]}"
+                    break
+                data = r.json()
+                cands = data.get("candidates") or []
+                if not cands:
+                    last_err = f"{model} empty candidates"
+                    break
+                parts = cands[0].get("content", {}).get("parts") or []
+                full_text = "".join(p.get("text", "") for p in parts).strip()
+                if not full_text:
+                    last_err = f"{model} empty text"
+                    break
 
-            card_meta = None
-            digest_text = full_text
-            if "===CARD_JSON===" in full_text:
-                digest_part, json_part = full_text.split("===CARD_JSON===", 1)
-                digest_text = digest_part.strip()
-                json_part = re.sub(r"^```(?:json)?\s*|\s*```$", "", json_part.strip(), flags=re.I)
-                m_obj = re.search(r"\{.*\}", json_part, flags=re.S)
-                if m_obj:
-                    try:
-                        card_meta = json.loads(m_obj.group(0))
-                    except Exception:
-                        card_meta = None
-            return digest_text, card_meta
-        except Exception as e:
-            last_err = f"{model} exception: {e}"
-            continue
+                card_meta = None
+                digest_text = full_text
+                if "===CARD_JSON===" in full_text:
+                    digest_part, json_part = full_text.split("===CARD_JSON===", 1)
+                    digest_text = digest_part.strip()
+                    json_part = re.sub(r"^```(?:json)?\s*|\s*```$", "", json_part.strip(), flags=re.I)
+                    m_obj = re.search(r"\{.*\}", json_part, flags=re.S)
+                    if m_obj:
+                        try:
+                            card_meta = json.loads(m_obj.group(0))
+                        except Exception:
+                            card_meta = None
+                print(f"[Digest] Generated cleanly with {model}")
+                return digest_text, card_meta
+            except Exception as e:
+                last_err = f"{model} exception: {e}"
+                break
 
     raise RuntimeError(f"Gemini generation failed: {last_err}")
 
