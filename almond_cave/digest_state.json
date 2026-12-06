@@ -1,6 +1,6 @@
 {
-  "last_slot_key": "2026-12-06_12:00",
-  "last_sent_iso": "2026-12-06T06:12:25.759557+00:00",
+  "last_slot_key": "2026-12-06_18:00",
+  "last_sent_iso": "2026-12-06T11:16:55.903365+00:00",
   "recent_headlines": [
     "As crisis bites, Cuba’s endangered sea turtles fend for themselves - Reuters",
     "Convoy of Venezuelan opposition leader Machado targeted with stones, bottles - Reuters",
@@ -16,7 +16,11 @@
     "FBI Warns AI Is Helping Hackers Automate Attacks on US Targets - Bloomberg.com",
     "Mercedes reaches labour deal, taking German site closures off the table - Reuters",
     "Trump just signed a law to speed up energy projects. What it means for consumers and businesses",
-    "Why Growing AI Adoption Raises Alarms About Privacy - Bloomberg.com"
+    "Why Growing AI Adoption Raises Alarms About Privacy - Bloomberg.com",
+    "OpenAI and Anthropic say they are speeding up efforts to prevent cryptography attacks",
+    "From drugmakers to IVF clinics, cyberattacks put sensitive patient data at risk",
+    "AI is changing engineering’s grunt work. Could that help solve its skills shortage?",
+    "China Police Find AI Data Issues at Over 60% of Firms Inspected - Bloomberg"
   ],
   "recent_urls": [
     "https://news.google.com/rss/articles/CBMitAFBVV95cUxOUDhOQlQ0TDl0UVR1ajZVc1lMR1p0Wk16VUZKXzZYVXVIUE1DdXZtN2lmVjJKcm9EaHdNNXJEN1JYMm1VbVJaQmpEbERxZjNQLVNPaUhzTmNQcWlUM3FtMVdlSE5PUjRoX3Q5Sm5jSzBDTElhQUotQ2J2SFZKVWxhZ1RHVWYwUkEwVFV6dWdlSFNpUGFvbl9MOGJDU1dfcUI5dDlWWDVUcVFxbnZRSzdXVzk5TGk?oc=5",
@@ -43,6 +47,10 @@
     "https://news.google.com/rss/articles/CBMidkFVX3lxTE41Y2VkSEpJNkhpZ0JOdl9FXzY3QXFaVnpmSmpFM1NUQXVSblo4LWtjWFlWWjdQMnVLLUx0RnZsNHd2V1RXZUVkUUFhSUdWeTNaclktRTdqUE02emJKZlBlVURDdnZXZjNrYVdFR1hxamIyTV9ESFE?oc=5",
     "https://www.cnbc.com/make-it/2026/12/05/rural-japan-akiya-house-kira-bella.html",
     "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
-    "https://news.google.com/rss/articles/CBMi3AFBVV95cUxONF9sZVVzTlktMDRmdWc2OTYteFh1Ui1ubG53bUpHRmFsbkJzTUt2bW1BdXNtaTF3OGg1VWhaQ1U0SmlfZ1dmbEtsdHVEVmNSaDFJT0dFZmtlUWZUOWhXVU93bkhUNVpZaHpsX1hUNFVISkZscXFmY0RicDdSSU1UcjNBdkladmEtOHlFUmRzRkJQVFVCbkMtd1FIWnlaazNjT3VYei1lbDU3UWkzcUstblRfV0FzX3p5Um52Q29fQjI5NDJSQjd4N0RPNXNLRWRvUTNJWDZ5Y0xGanJy?oc=5"
+    "https://news.google.com/rss/articles/CBMi3AFBVV95cUxONF9sZVVzTlktMDRmdWc2OTYteFh1Ui1ubG53bUpHRmFsbkJzTUt2bW1BdXNtaTF3OGg1VWhaQ1U0SmlfZ1dmbEtsdHVEVmNSaDFJT0dFZmtlUWZUOWhXVU93bkhUNVpZaHpsX1hUNFVISkZscXFmY0RicDdSSU1UcjNBdkladmEtOHlFUmRzRkJQVFVCbkMtd1FIWnlaazNjT3VYei1lbDU3UWkzcUstblRfV0FzX3p5Um52Q29fQjI5NDJSQjd4N0RPNXNLRWRvUTNJWDZ5Y0xGanJy?oc=5",
+    "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html",
+    "https://www.cnbc.com/2026/12/06/cyber-attacks-health-pharma-patients.html",
+    "https://www.cnbc.com/2026/12/06/ai-engineering-jobs-career-work.html",
+    "https://news.google.com/rss/articles/CBMiswFBVV95cUxNOWphY0JVdVNfWDNTZDJXdnMtRTVWdkM0U3JxTGh3SnUtVXdwRlVua25hNENkR2c0aW1USjFfbzJPREFudGE0XzVQVWNHWTZIMHNLSGpzUGMxQUlkRHVTUEo0b1l6SEpQVjlnbExxWmpIVGZZenRDRllzU1NqZmdmNkl4WWFvUUxpT1EtS1hCOFNKTVJHclBRQ1hTQVJEUlNDbWU0SkpIQUFtRFNHUW5tZmRPYw?oc=5"
   ]
 }
