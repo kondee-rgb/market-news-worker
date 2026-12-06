@@ -22,7 +22,10 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
-      - run: pip install --quiet requests yfinance pandas numpy beautifulsoup4
+      - name: Install Thai Fonts & Python Deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-thai-tlwg
+          pip install --quiet requests yfinance pandas numpy beautifulsoup4 pillow
       - name: Run Scout Dispatcher
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -30,14 +33,22 @@ jobs:
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           DEST_CHAT_ID: ${{ secrets.DEST_CHAT_ID }}
         run: python -u almond_cave/scout_dispatcher.py auto
+      - name: Check Scheduled 3h Financial Digest (BKK)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          DEST_CHAT_ID: ${{ secrets.DEST_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -u almond_cave/scout_digest.py --check-schedule || true
       - name: Save State
         if: always()
         run: |
           git config user.name "Market Worker Bot"
           git config user.email "worker@users.noreply.github.com"
-          git add almond_cave/sent_news.json almond_cave/dynamic_radar_tickers.json
+          git add almond_cave/sent_news.json almond_cave/dynamic_radar_tickers.json almond_cave/digest_state.json
           if ! git diff --quiet || ! git diff --staged --quiet; then
-            git commit -m "chore: update scout state [skip ci]"
+            git commit -m "chore: update scout & digest state [skip ci]"
             git pull --rebase --autostash origin main || true
             git push
           fi
