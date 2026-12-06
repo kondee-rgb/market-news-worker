@@ -48,8 +48,8 @@ jobs:
           [ -f almond_cave/digest_state.json ] && git add almond_cave/digest_state.json || true
           if ! git diff --quiet || ! git diff --staged --quiet; then
             git commit -m "chore: update scout & digest state [skip ci]"
-            git pull --rebase --autostash origin main || true
-            git push
+            git pull --rebase -X theirs origin main || true
+            git push || true
           fi
       - name: Wait 30 Min & Self-Chain Next Run
         if: success() && env.GH_DISPATCH_TOKEN != ''
