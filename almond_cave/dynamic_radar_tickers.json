@@ -120,8 +120,8 @@
   },
   "IREN": {
     "first_seen": "2026-11-03T01:16:07.583541",
-    "last_seen": "2026-11-27T09:48:57.378480",
-    "mention_count": 27,
+    "last_seen": "2026-12-07T08:07:33.786881",
+    "mention_count": 29,
     "source": "ข่าวหุ้น 143"
   },
   "SOFI": {
@@ -132,8 +132,8 @@
   },
   "AMD": {
     "first_seen": "2026-11-03T01:16:07.583541",
-    "last_seen": "2026-12-07T07:24:01.103058",
-    "mention_count": 35,
+    "last_seen": "2026-12-07T08:07:33.786881",
+    "mention_count": 36,
     "source": "ข่าวหุ้น 143"
   },
   "PLTR": {
@@ -144,20 +144,20 @@
   },
   "MSFT": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-04T04:38:19.683870",
-    "mention_count": 29,
+    "last_seen": "2026-12-07T08:07:33.786881",
+    "mention_count": 30,
     "source": "ข่าวหุ้น 143"
   },
   "AMZN": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-04T04:38:19.683870",
-    "mention_count": 35,
+    "last_seen": "2026-12-07T08:07:33.786881",
+    "mention_count": 36,
     "source": "ข่าวหุ้น 143"
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-07T07:24:01.103058",
-    "mention_count": 144,
+    "last_seen": "2026-12-07T08:07:33.786881",
+    "mention_count": 145,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -246,8 +246,8 @@
   },
   "CRWV": {
     "first_seen": "2026-11-03T01:16:07.744392",
-    "last_seen": "2026-12-04T04:38:19.683870",
-    "mention_count": 14,
+    "last_seen": "2026-12-07T08:07:33.786881",
+    "mention_count": 16,
     "source": "ข่าวหุ้น 143"
   },
   "ON": {
@@ -294,14 +294,14 @@
   },
   "ASML": {
     "first_seen": "2026-11-03T01:52:18.470606",
-    "last_seen": "2026-12-02T14:48:09.962435",
-    "mention_count": 2,
+    "last_seen": "2026-12-07T08:07:33.786881",
+    "mention_count": 3,
     "source": "ข่าวหุ้น 143"
   },
   "MU": {
     "first_seen": "2026-11-05T17:44:42.563290",
-    "last_seen": "2026-12-07T07:24:01.103058",
-    "mention_count": 32,
+    "last_seen": "2026-12-07T08:07:33.786881",
+    "mention_count": 33,
     "source": "ข่าวหุ้น 143"
   },
   "ENPH": {
@@ -318,8 +318,8 @@
   },
   "VRT": {
     "first_seen": "2026-11-05T17:44:42.595825",
-    "last_seen": "2026-11-26T12:50:25.988942",
-    "mention_count": 2,
+    "last_seen": "2026-12-07T08:07:33.786881",
+    "mention_count": 3,
     "source": "ข่าวหุ้น 143"
   },
   "DDOG": {
@@ -336,8 +336,8 @@
   },
   "NBIS": {
     "first_seen": "2026-11-05T17:44:42.595825",
-    "last_seen": "2026-11-25T12:20:12.074346",
-    "mention_count": 3,
+    "last_seen": "2026-12-07T08:07:33.786881",
+    "mention_count": 5,
     "source": "ข่าวหุ้น 143"
   },
   "PLUG": {
@@ -402,8 +402,8 @@
   },
   "AVGO": {
     "first_seen": "2026-11-14T03:42:48.748957",
-    "last_seen": "2026-12-07T07:24:01.103058",
-    "mention_count": 15,
+    "last_seen": "2026-12-07T08:07:33.786881",
+    "mention_count": 16,
     "source": "ข่าวหุ้น 143"
   },
   "ECB": {
@@ -576,8 +576,8 @@
   },
   "TSM": {
     "first_seen": "2026-11-22T17:21:29.451159",
-    "last_seen": "2026-12-07T07:24:01.103058",
-    "mention_count": 7,
+    "last_seen": "2026-12-07T08:07:33.786881",
+    "mention_count": 8,
     "source": "ข่าวหุ้น 143"
   },
   "BA": {
@@ -942,8 +942,8 @@
   },
   "SNDK": {
     "first_seen": "2026-11-25T12:20:12.074346",
-    "last_seen": "2026-12-02T09:46:42.331298",
-    "mention_count": 8,
+    "last_seen": "2026-12-07T08:07:33.786881",
+    "mention_count": 9,
     "source": "channel_143"
   },
   "STX": {
@@ -1062,8 +1062,8 @@
   },
   "GEV": {
     "first_seen": "2026-11-26T12:50:25.988942",
-    "last_seen": "2026-11-26T12:50:25.988942",
-    "mention_count": 1,
+    "last_seen": "2026-12-07T08:07:33.786881",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "CSCO": {
@@ -1717,6 +1717,24 @@
   "AP": {
     "first_seen": "2026-12-06T18:03:44.800774",
     "last_seen": "2026-12-06T18:03:44.800774",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "BI": {
+    "first_seen": "2026-12-07T08:07:33.786881",
+    "last_seen": "2026-12-07T08:07:33.786881",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "ETN": {
+    "first_seen": "2026-12-07T08:07:33.786881",
+    "last_seen": "2026-12-07T08:07:33.786881",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "CDS": {
+    "first_seen": "2026-12-07T08:07:33.786881",
+    "last_seen": "2026-12-07T08:07:33.786881",
     "mention_count": 1,
     "source": "channel_143"
   }
