@@ -2116,5 +2116,17 @@
     "title": "Economic calendar: consumer-credit data today, home",
     "source": "sales data this week",
     "iso_timestamp": "2026-12-07T20:12:25.400000+00:00"
+  },
+  {
+    "key": "premarket_radar_20261207",
+    "title": "Pre-Market Significant Signals Technical Radar",
+    "source": "Scout Technical Engine",
+    "iso_timestamp": "2026-12-07T20:43:50.341589+00:00"
+  },
+  {
+    "key": "jang_657fe97886d0",
+    "title": "The Fed is set to raise rates this week. Its next move is less clear.",
+    "source": "Yahoo Finance",
+    "iso_timestamp": "2026-12-07T20:43:50.341589+00:00"
   }
 ]
