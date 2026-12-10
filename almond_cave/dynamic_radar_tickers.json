@@ -156,8 +156,8 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-10T00:20:23.008675",
-    "mention_count": 160,
+    "last_seen": "2026-12-10T08:36:23.665529",
+    "mention_count": 161,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -1446,8 +1446,8 @@
   },
   "NDAA": {
     "first_seen": "2026-12-01T10:15:10.013626",
-    "last_seen": "2026-12-09T13:37:19.887986",
-    "mention_count": 2,
+    "last_seen": "2026-12-10T08:52:53.180572",
+    "mention_count": 3,
     "source": "channel_143"
   },
   "NEC": {
@@ -1903,6 +1903,12 @@
   "MMN": {
     "first_seen": "2026-12-10T00:20:23.008675",
     "last_seen": "2026-12-10T00:20:23.008675",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "ET": {
+    "first_seen": "2026-12-10T08:52:53.180572",
+    "last_seen": "2026-12-10T08:52:53.180572",
     "mention_count": 1,
     "source": "channel_143"
   }
