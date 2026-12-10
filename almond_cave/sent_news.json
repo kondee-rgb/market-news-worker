@@ -2914,5 +2914,17 @@
     "title": "Nvidia just put a giant warning label on its own stock",
     "source": "Yahoo Finance",
     "iso_timestamp": "2026-12-10T20:28:44.050027+00:00"
+  },
+  {
+    "key": "premarket_radar_20261210",
+    "title": "Pre-Market Significant Signals Technical Radar",
+    "source": "Scout Technical Engine",
+    "iso_timestamp": "2026-12-10T20:59:40.816321+00:00"
+  },
+  {
+    "key": "jang_ec3eae9dc54e",
+    "title": "US weekly jobless claims increase moderately",
+    "source": "Reuters",
+    "iso_timestamp": "2026-12-10T20:59:40.816321+00:00"
   }
 ]
