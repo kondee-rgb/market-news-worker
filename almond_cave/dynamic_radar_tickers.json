@@ -102,8 +102,8 @@
   },
   "ORCL": {
     "first_seen": "2026-11-03T01:16:07.583541",
-    "last_seen": "2026-12-10T14:02:46.278723",
-    "mention_count": 35,
+    "last_seen": "2026-12-11T07:40:58.882185",
+    "mention_count": 36,
     "source": "ข่าวหุ้น 143"
   },
   "SPY": {
@@ -144,8 +144,8 @@
   },
   "MSFT": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-10T00:20:23.008675",
-    "mention_count": 35,
+    "last_seen": "2026-12-11T07:40:58.882185",
+    "mention_count": 36,
     "source": "ข่าวหุ้น 143"
   },
   "AMZN": {
@@ -156,8 +156,8 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-10T22:03:24.880030",
-    "mention_count": 165,
+    "last_seen": "2026-12-11T07:40:58.882185",
+    "mention_count": 166,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -1176,8 +1176,8 @@
   },
   "JPM": {
     "first_seen": "2026-11-27T09:49:03.711953",
-    "last_seen": "2026-12-09T13:36:23.344764",
-    "mention_count": 7,
+    "last_seen": "2026-12-11T07:40:58.882185",
+    "mention_count": 8,
     "source": "channel_143"
   },
   "ULTA": {
@@ -1933,6 +1933,12 @@
   "SNB": {
     "first_seen": "2026-12-10T21:47:39.149012",
     "last_seen": "2026-12-10T21:47:39.149012",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "HBAN": {
+    "first_seen": "2026-12-11T07:40:58.882185",
+    "last_seen": "2026-12-11T07:40:58.882185",
     "mention_count": 1,
     "source": "channel_143"
   }
