@@ -102,8 +102,8 @@
   },
   "ORCL": {
     "first_seen": "2026-11-03T01:16:07.583541",
-    "last_seen": "2026-12-14T09:06:28.515317",
-    "mention_count": 40,
+    "last_seen": "2026-12-14T14:23:07.028038",
+    "mention_count": 41,
     "source": "ข่าวหุ้น 143"
   },
   "SPY": {
@@ -156,14 +156,14 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-14T13:49:00.128520",
-    "mention_count": 178,
+    "last_seen": "2026-12-14T14:23:07.028038",
+    "mention_count": 180,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-14T07:11:59.270070",
-    "mention_count": 28,
+    "last_seen": "2026-12-14T14:23:07.028038",
+    "mention_count": 29,
     "source": "ข่าวหุ้น 143"
   },
   "AAPL": {
@@ -180,8 +180,8 @@
   },
   "GOOGL": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-11T13:11:41.371200",
-    "mention_count": 61,
+    "last_seen": "2026-12-14T14:23:07.028038",
+    "mention_count": 62,
     "source": "ข่าวหุ้น 143"
   },
   "OKTA": {
@@ -246,8 +246,8 @@
   },
   "CRWV": {
     "first_seen": "2026-11-03T01:16:07.744392",
-    "last_seen": "2026-12-12T08:26:11.664428",
-    "mention_count": 28,
+    "last_seen": "2026-12-14T14:23:07.028038",
+    "mention_count": 29,
     "source": "ข่าวหุ้น 143"
   },
   "ON": {
@@ -582,8 +582,8 @@
   },
   "BA": {
     "first_seen": "2026-11-22T17:21:41.405074",
-    "last_seen": "2026-11-27T09:48:57.378480",
-    "mention_count": 3,
+    "last_seen": "2026-12-14T14:24:10.791968",
+    "mention_count": 4,
     "source": "ข่าวหุ้น 143"
   },
   "BE": {
@@ -876,8 +876,8 @@
   },
   "GM": {
     "first_seen": "2026-11-25T05:40:23.410295",
-    "last_seen": "2026-12-12T05:13:03.413801",
-    "mention_count": 2,
+    "last_seen": "2026-12-14T14:23:07.028038",
+    "mention_count": 3,
     "source": "channel_143"
   },
   "NKE": {
@@ -984,8 +984,8 @@
   },
   "BMY": {
     "first_seen": "2026-11-25T23:02:39.574328",
-    "last_seen": "2026-11-25T23:02:39.574328",
-    "mention_count": 1,
+    "last_seen": "2026-12-14T14:24:10.791968",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "URBN": {
@@ -1092,8 +1092,8 @@
   },
   "SSNLF": {
     "first_seen": "2026-11-27T09:48:57.378480",
-    "last_seen": "2026-11-27T09:48:57.378480",
-    "mention_count": 1,
+    "last_seen": "2026-12-14T14:23:07.028038",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "STLA": {
@@ -1128,8 +1128,8 @@
   },
   "RIO": {
     "first_seen": "2026-11-27T09:48:57.378480",
-    "last_seen": "2026-11-27T09:48:57.378480",
-    "mention_count": 1,
+    "last_seen": "2026-12-14T14:24:10.791968",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "HSBC": {
@@ -1302,8 +1302,8 @@
   },
   "LNG": {
     "first_seen": "2026-11-30T09:40:53.125831",
-    "last_seen": "2026-11-30T09:40:56.423255",
-    "mention_count": 2,
+    "last_seen": "2026-12-14T14:23:07.028038",
+    "mention_count": 3,
     "source": "channel_143"
   },
   "GIE": {
@@ -1518,8 +1518,8 @@
   },
   "GE": {
     "first_seen": "2026-12-01T11:57:14.318810",
-    "last_seen": "2026-12-01T11:57:14.318810",
-    "mention_count": 1,
+    "last_seen": "2026-12-14T14:24:10.791968",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "TPW": {
@@ -1590,8 +1590,8 @@
   },
   "MSTR": {
     "first_seen": "2026-12-03T09:43:10.545397",
-    "last_seen": "2026-12-10T00:20:23.008675",
-    "mention_count": 3,
+    "last_seen": "2026-12-14T14:23:07.028038",
+    "mention_count": 4,
     "source": "channel_143"
   },
   "RGTI": {
@@ -2016,8 +2016,8 @@
   },
   "HLT": {
     "first_seen": "2026-12-12T05:13:03.413801",
-    "last_seen": "2026-12-12T05:13:03.413801",
-    "mention_count": 1,
+    "last_seen": "2026-12-14T14:23:07.028038",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "ODFL": {
@@ -2028,8 +2028,8 @@
   },
   "MDLN": {
     "first_seen": "2026-12-12T05:13:03.413801",
-    "last_seen": "2026-12-12T05:13:03.413801",
-    "mention_count": 1,
+    "last_seen": "2026-12-14T14:23:07.028038",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "ALNY": {
@@ -2040,8 +2040,8 @@
   },
   "KMB": {
     "first_seen": "2026-12-12T05:13:03.413801",
-    "last_seen": "2026-12-12T05:13:03.413801",
-    "mention_count": 1,
+    "last_seen": "2026-12-14T14:23:07.028038",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "MCHP": {
@@ -2096,6 +2096,90 @@
     "first_seen": "2026-12-14T13:48:58.247643",
     "last_seen": "2026-12-14T13:49:00.128520",
     "mention_count": 2,
+    "source": "channel_143"
+  },
+  "MOS": {
+    "first_seen": "2026-12-14T14:23:07.028038",
+    "last_seen": "2026-12-14T14:23:07.028038",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "ROIV": {
+    "first_seen": "2026-12-14T14:23:07.028038",
+    "last_seen": "2026-12-14T14:23:07.028038",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "SER": {
+    "first_seen": "2026-12-14T14:24:10.791968",
+    "last_seen": "2026-12-14T14:24:10.791968",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "ORKA": {
+    "first_seen": "2026-12-14T14:24:10.791968",
+    "last_seen": "2026-12-14T14:24:10.791968",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "NOC": {
+    "first_seen": "2026-12-14T14:24:10.791968",
+    "last_seen": "2026-12-14T14:24:10.791968",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "BKR": {
+    "first_seen": "2026-12-14T14:24:10.791968",
+    "last_seen": "2026-12-14T14:24:10.791968",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "BAESY": {
+    "first_seen": "2026-12-14T14:24:10.791968",
+    "last_seen": "2026-12-14T14:24:10.791968",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "XPRO": {
+    "first_seen": "2026-12-14T14:24:10.791968",
+    "last_seen": "2026-12-14T14:24:10.791968",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "RDNT": {
+    "first_seen": "2026-12-14T14:24:10.791968",
+    "last_seen": "2026-12-14T14:24:10.791968",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "ABBV": {
+    "first_seen": "2026-12-14T14:24:10.791968",
+    "last_seen": "2026-12-14T14:24:10.791968",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "AZN": {
+    "first_seen": "2026-12-14T14:24:10.791968",
+    "last_seen": "2026-12-14T14:24:10.791968",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "PEP": {
+    "first_seen": "2026-12-14T14:24:10.791968",
+    "last_seen": "2026-12-14T14:24:10.791968",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "GMAB": {
+    "first_seen": "2026-12-14T14:24:10.791968",
+    "last_seen": "2026-12-14T14:24:10.791968",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "RYTM": {
+    "first_seen": "2026-12-14T14:24:10.791968",
+    "last_seen": "2026-12-14T14:24:10.791968",
+    "mention_count": 1,
     "source": "channel_143"
   }
 }
