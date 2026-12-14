@@ -102,8 +102,8 @@
   },
   "ORCL": {
     "first_seen": "2026-11-03T01:16:07.583541",
-    "last_seen": "2026-12-11T21:41:13.818076",
-    "mention_count": 38,
+    "last_seen": "2026-12-14T06:58:40.788240",
+    "mention_count": 39,
     "source": "ข่าวหุ้น 143"
   },
   "SPY": {
@@ -144,8 +144,8 @@
   },
   "MSFT": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-13T19:35:08.213577",
-    "mention_count": 39,
+    "last_seen": "2026-12-14T06:58:40.788240",
+    "mention_count": 40,
     "source": "ข่าวหุ้น 143"
   },
   "AMZN": {
@@ -156,14 +156,14 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-13T18:10:45.150557",
-    "mention_count": 173,
+    "last_seen": "2026-12-14T07:11:59.270070",
+    "mention_count": 174,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-10T00:20:23.008675",
-    "mention_count": 27,
+    "last_seen": "2026-12-14T07:11:59.270070",
+    "mention_count": 28,
     "source": "ข่าวหุ้น 143"
   },
   "AAPL": {
@@ -378,8 +378,8 @@
   },
   "SPCX": {
     "first_seen": "2026-11-05T17:44:42.595825",
-    "last_seen": "2026-12-12T08:26:07.254765",
-    "mention_count": 30,
+    "last_seen": "2026-12-14T07:11:59.270070",
+    "mention_count": 31,
     "source": "ข่าวหุ้น 143"
   },
   "SWKS": {
@@ -402,8 +402,8 @@
   },
   "AVGO": {
     "first_seen": "2026-11-14T03:42:48.748957",
-    "last_seen": "2026-12-10T00:20:23.008675",
-    "mention_count": 24,
+    "last_seen": "2026-12-14T07:11:59.270070",
+    "mention_count": 25,
     "source": "ข่าวหุ้น 143"
   },
   "ECB": {
@@ -2083,6 +2083,12 @@
   "EIS": {
     "first_seen": "2026-12-13T12:15:40.244503",
     "last_seen": "2026-12-13T12:15:40.244503",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "ARR": {
+    "first_seen": "2026-12-14T06:57:37.886318",
+    "last_seen": "2026-12-14T06:57:37.886318",
     "mention_count": 1,
     "source": "channel_143"
   }
