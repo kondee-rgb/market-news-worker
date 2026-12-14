@@ -15,8 +15,8 @@
     "source": "ข่าวหุ้น 143"
   },
   "MRVL": {
-    "mention_count": 30,
-    "last_seen": "2026-12-12T08:26:07.254765",
+    "mention_count": 31,
+    "last_seen": "2026-12-14T13:48:58.247643",
     "source": "ข่าวหุ้น 143"
   },
   "ARM": {
@@ -156,8 +156,8 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-14T12:03:59.857697",
-    "mention_count": 176,
+    "last_seen": "2026-12-14T13:49:00.128520",
+    "mention_count": 178,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -300,8 +300,8 @@
   },
   "MU": {
     "first_seen": "2026-11-05T17:44:42.563290",
-    "last_seen": "2026-12-14T09:06:28.515317",
-    "mention_count": 45,
+    "last_seen": "2026-12-14T13:48:58.247643",
+    "mention_count": 46,
     "source": "ข่าวหุ้น 143"
   },
   "ENPH": {
@@ -390,8 +390,8 @@
   },
   "SOX": {
     "first_seen": "2026-11-14T03:42:48.748957",
-    "last_seen": "2026-12-11T21:40:10.948019",
-    "mention_count": 2,
+    "last_seen": "2026-12-14T13:48:58.247643",
+    "mention_count": 3,
     "source": "ข่าวหุ้น 143"
   },
   "AMAT": {
@@ -402,8 +402,8 @@
   },
   "AVGO": {
     "first_seen": "2026-11-14T03:42:48.748957",
-    "last_seen": "2026-12-14T07:11:59.270070",
-    "mention_count": 25,
+    "last_seen": "2026-12-14T13:48:58.247643",
+    "mention_count": 26,
     "source": "ข่าวหุ้น 143"
   },
   "ECB": {
@@ -618,8 +618,8 @@
   },
   "COHR": {
     "first_seen": "2026-11-22T17:22:16.878068",
-    "last_seen": "2026-12-02T04:51:04.851468",
-    "mention_count": 2,
+    "last_seen": "2026-12-14T13:48:58.247643",
+    "mention_count": 3,
     "source": "ข่าวหุ้น 143"
   },
   "CI": {
@@ -1782,8 +1782,8 @@
   },
   "SNPS": {
     "first_seen": "2026-12-09T13:35:12.558845",
-    "last_seen": "2026-12-09T13:35:12.558845",
-    "mention_count": 1,
+    "last_seen": "2026-12-14T13:48:58.247643",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "APP": {
@@ -2090,6 +2090,12 @@
     "first_seen": "2026-12-14T06:57:37.886318",
     "last_seen": "2026-12-14T06:57:37.886318",
     "mention_count": 1,
+    "source": "channel_143"
+  },
+  "ASIC": {
+    "first_seen": "2026-12-14T13:48:58.247643",
+    "last_seen": "2026-12-14T13:49:00.128520",
+    "mention_count": 2,
     "source": "channel_143"
   }
 }
