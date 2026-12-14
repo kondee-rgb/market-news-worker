@@ -102,8 +102,8 @@
   },
   "ORCL": {
     "first_seen": "2026-11-03T01:16:07.583541",
-    "last_seen": "2026-12-14T14:23:07.028038",
-    "mention_count": 41,
+    "last_seen": "2026-12-14T22:57:05.235994",
+    "mention_count": 44,
     "source": "ข่าวหุ้น 143"
   },
   "SPY": {
@@ -162,8 +162,8 @@
   },
   "META": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-14T14:23:07.028038",
-    "mention_count": 29,
+    "last_seen": "2026-12-14T22:57:05.235994",
+    "mention_count": 30,
     "source": "ข่าวหุ้น 143"
   },
   "AAPL": {
@@ -180,8 +180,8 @@
   },
   "GOOGL": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-14T17:08:04.114946",
-    "mention_count": 63,
+    "last_seen": "2026-12-14T22:57:05.235994",
+    "mention_count": 64,
     "source": "ข่าวหุ้น 143"
   },
   "OKTA": {
@@ -2197,6 +2197,12 @@
   "REGN": {
     "first_seen": "2026-12-14T17:08:04.114946",
     "last_seen": "2026-12-14T17:08:04.114946",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "RPO": {
+    "first_seen": "2026-12-14T22:55:59.392674",
+    "last_seen": "2026-12-14T22:55:59.392674",
     "mention_count": 1,
     "source": "channel_143"
   }
