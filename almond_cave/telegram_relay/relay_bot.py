@@ -168,8 +168,11 @@ def strip_quoted_text(text: str) -> str:
 
 def is_mentioning_other_members(text: str) -> tuple[bool, str]:
     """Check if text addresses or mentions other chat members (ignoring quoted speech)."""
-    # 1. Telegram username mention e.g. @username (exempt social handles like X (Twitter): @handle)
+    # 1. Telegram username mention e.g. @username (exempt social handles & official translated posts)
     text_no_social = re.sub(r"(?i)(?:X\s*\(Twitter\)|Twitter|X)\s*:\s*@\w+", "", text)
+    text_no_social = re.sub(r"(?i)@(?:realDonaldTrump|POTUS|WhiteHouse|SecScottBessent|federalreserve|SECGov|elonmusk)\b", "", text_no_social)
+    if re.search(r"(?:คำแปลโพสต์ฉบับเต็ม|Truth Social)", text):
+        text_no_social = re.sub(r"@\w+", "", text_no_social)
     if re.search(r"@\w{3,}", text_no_social):
         return True, "Contains Telegram @username mention"
 
@@ -310,7 +313,13 @@ def is_community_interaction_message(text: str, is_structured: bool = False) -> 
     if not is_structured:
         m_q = re.search(r"\?\s*($|\n)", filtered_text)
         if m_q:
-            return True, "Conversational question mark ending"
+            is_press_or_macro_q = bool(re.search(
+                r"(?:Nick Timiraos|WSJ|Reuters|Bloomberg|CNBC|Financial Times|ถาม:\s*\n|Dot Plot|Core Inflation|FOMC|เงินเฟ้อพื้นฐาน)",
+                filtered_text,
+                re.IGNORECASE,
+            )) and not bool(re.search(r"(?:ไหมครับ|มั้ยครับ|หรือเปล่าครับ|อยากถาม|สงสัยไหม|ถือกันอยู่|อยากรู้ไหม|โอเคไหม)", filtered_text))
+            if not is_press_or_macro_q:
+                return True, "Conversational question mark ending"
     return False, ""
 
 
