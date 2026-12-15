@@ -439,7 +439,8 @@ SYSTEM_PROMPT = """คุณคือบรรณาธิการข่าว�
     "why_matters": "สรุปสั้นตรงประเด็น 1-2 บรรทัดแบบคนพูด (ไม่เกิน 95 ตัวอักษร)",
     "source": "Reuters / CNBC",
     "chart_symbol": "NVDA",
-    "image_url": "ใส่ og_image URL ถ้ามี หรือค่าว่าง"
+    "image_url": "ใส่ og_image URL ถ้ามี หรือค่าว่าง",
+    "scene_prompt": "สั้นๆ ภาษาอังกฤษ 10-15 คำ สำหรับสร้างภาพพื้นหลังข่าวสมจริง เช่น photorealistic dark Wall Street trading floor red monitors dramatic lighting, no text"
   }
 ]
 หมายเหตุ `chart_symbol`: ใส่ Yahoo Finance ticker ที่ตรงกับข่าวนั้น เช่น NVDA, TSM, AAPL, MSFT, ^GSPC, ^IXIC, ^TNX, GC=F, CL=F, BTC-USD, DX-Y.NYB (ถ้าไม่แน่ใจให้ใส่ ^GSPC)
@@ -776,23 +777,81 @@ def _fetch_cover_photo(url: str, width: int, height: int) -> "Image.Image | None
         return None
 
 
+def _fetch_wikimedia_photo(query: str, width: int, height: int, pick_idx: int = 0) -> "Image.Image | None":
+    """Fetch crisp, modern, color editorial photo from Wikimedia Commons ($0, reliable)."""
+    if not query:
+        return None
+    try:
+        r = requests.get(
+            "https://commons.wikimedia.org/w/api.php",
+            params={
+                "action": "query",
+                "generator": "search",
+                "gsrsearch": query,
+                "gsrnamespace": "6",
+                "gsrlimit": "10",
+                "prop": "imageinfo",
+                "iiprop": "url|mime|size",
+                "format": "json",
+            },
+            headers={"User-Agent": "MarketNewsDigestBot/1.0 (https://github.com/kondee-rgb/market-news-worker)"},
+            timeout=10,
+        )
+        if r.status_code != 200:
+            return None
+        pages = list((r.json().get("query", {}).get("pages") or {}).values())
+        candidates = []
+        bad_words = ("190", "191", "192", "193", "194", "195", "196", "197", "198", "historic", "engraving", "drawing", "map", "diagram", "logo", "flag")
+        for p in pages:
+            title_l = (p.get("title") or "").lower()
+            if any(bw in title_l for bw in bad_words):
+                continue
+            ii = (p.get("imageinfo") or [{}])[0]
+            mime = ii.get("mime", "")
+            u = ii.get("url", "")
+            pw, ph = ii.get("width", 0), ii.get("height", 0)
+            if mime in ("image/jpeg", "image/webp") and pw >= 800 and ph >= 600 and u:
+                candidates.append(u)
+        if not candidates:
+            return None
+        chosen = candidates[pick_idx % len(candidates)]
+        return _fetch_cover_photo(chosen, width, height)
+    except Exception:
+        return None
+
+
+def _pick_modern_wiki_query(card: dict) -> str:
+    txt = f"{card.get('category','')} {card.get('headline_th','')} {card.get('metric_label','')} {card.get('chart_symbol','')}".lower()
+    if any(k in txt for k in ("nvda", "nvidia", "tsm", "amd", "chip", "ชิป", "semiconductor", "intel", "avgo")):
+        return "microchip"
+    if any(k in txt for k in ("oracle", "orcl", "cloud", "คลาวด์", "data center", "aws", "msft", "googl", "ai")):
+        return "data center"
+    if any(k in txt for k in ("aapl", "apple", "watch", "iphone")):
+        return "Apple Park"
+    if any(k in txt for k in ("fed", "fomc", "cpi", "ppi", "yield", "10y", "เฟด", "ดอกเบี้ย")):
+        return "Federal Reserve"
+    if any(k in txt for k in ("btc", "bitcoin", "eth", "crypto")):
+        return "Bitcoin"
+    if any(k in txt for k in ("oil", "wti", "cl=f", "gold", "gc=f", "น้ำมัน", "ทอง")):
+        return "oil refinery"
+    return "Wall Street"
+
+
 def _build_dark_scrim(width: int, height: int) -> "Image.Image":
-    """Create vertical dark editorial gradient overlay so white text pops over any hero photo."""
+    """Create vertical dark editorial gradient overlay: dark top & bottom, clear middle photo window."""
     scrim = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     sd = ImageDraw.Draw(scrim)
     for y in range(height):
         ratio = y / max(1, height - 1)
-        if ratio < 0.36:
-            # Strong dark top for badge + headline
-            alpha = int(235 - (ratio / 0.36) * 95)
-        elif ratio < 0.56:
-            # Clear middle window to show hero photo / chart
-            alpha = 115
+        if ratio < 0.28:
+            alpha = int(230 - (ratio / 0.28) * 175)
+        elif ratio < 0.62:
+            # Open clear window in the middle so the photorealistic scene shines vividly!
+            alpha = 22
         else:
-            # Deep dark bottom for KPI card + takeaway + footer
-            t = (ratio - 0.56) / 0.44
-            alpha = int(135 + t * 112)
-        sd.line([(0, y), (width, y)], fill=(8, 13, 24, min(248, max(85, alpha))))
+            t = (ratio - 0.62) / 0.38
+            alpha = int(60 + t * 182)
+        sd.line([(0, y), (width, y)], fill=(8, 12, 22, min(246, max(18, alpha))))
     return scrim
 
 
@@ -804,7 +863,7 @@ def render_editorial_card_9x16(
     total_slides: int,
     output_path: Path,
 ) -> Path | None:
-    """Render 720x1280 (9:16) dark cinematic BREAKING NEWS card matching Gemini app editorial quality."""
+    """Render 720x1280 (9:16) cinematic BREAKING NEWS card matching Gemini app quality."""
     if Image is None:
         return None
     fb = _find_thai_font(bold=True)
@@ -813,93 +872,80 @@ def render_editorial_card_9x16(
         return None
 
     W, H = 720, 1280
-    # Base dark studio canvas with subtle financial grid lines
     canvas = Image.new("RGBA", (W, H), (11, 17, 32, 255))
-    cd = ImageDraw.Draw(canvas)
-    for gx in range(0, W, 60):
-        cd.line([(gx, 0), (gx, H)], fill=(24, 34, 56, 120), width=1)
-    for gy in range(0, H, 60):
-        cd.line([(0, gy), (W, gy)], fill=(24, 34, 56, 120), width=1)
 
-    # Full-bleed real article photo if available
+    # 1. Hero photorealistic scene: prefer real news og:image, then curated modern Wikimedia Commons photo
     hero_photo = _fetch_cover_photo(card.get("image_url") or "", W, H)
+    if hero_photo is None:
+        wiki_q = _pick_modern_wiki_query(card)
+        hero_photo = _fetch_wikimedia_photo(wiki_q, W, H, pick_idx=slide_idx - 1)
+    if hero_photo is None:
+        hero_photo = _fetch_wikimedia_photo("New York Stock Exchange trading floor modern", W, H, pick_idx=slide_idx)
+
     if hero_photo is not None:
         canvas = Image.alpha_composite(canvas, hero_photo)
+    else:
+        chart_bg = _render_live_chart_dark((card.get("chart_symbol") or "^GSPC").strip(), W - 80, 480, fb, fr)
+        if chart_bg is not None:
+            canvas.paste(chart_bg, (40, 310), chart_bg)
 
-    # Dark vignette scrim for crisp readability
     canvas = Image.alpha_composite(canvas, _build_dark_scrim(W, H))
     draw = ImageDraw.Draw(canvas)
 
     pad = 40
-    # 1. Top Crimson BREAKING NEWS Pill (centered)
+    # 2. Glowing Crimson BREAKING NEWS Pill (centered top)
     badge_w, badge_h = 264, 46
     bx0 = (W - badge_w) // 2
-    draw.rounded_rectangle([bx0 - 3, 34, bx0 + badge_w + 3, 34 + badge_h + 6], radius=14, fill=(127, 29, 29, 180))
-    draw.rounded_rectangle([bx0, 36, bx0 + badge_w, 36 + badge_h], radius=12, fill=(205, 29, 29, 255), outline=(252, 165, 165, 190), width=2)
+    draw.rounded_rectangle([bx0 - 4, 32, bx0 + badge_w + 4, 32 + badge_h + 6], radius=14, fill=(153, 27, 27, 165))
+    draw.rounded_rectangle([bx0, 34, bx0 + badge_w, 34 + badge_h], radius=12, fill=(210, 30, 30, 255), outline=(252, 165, 165, 200), width=2)
     f_bn = ImageFont.truetype(fb, 22)
     bn_txt = "BREAKING NEWS"
     bn_w = draw.textlength(bn_txt, font=f_bn)
-    draw.text(((W - bn_w) // 2, 47), bn_txt, font=f_bn, fill=(255, 255, 255))
+    draw.text(((W - bn_w) // 2, 45), bn_txt, font=f_bn, fill=(255, 255, 255))
 
-    # Category + slide counter strip
-    cat = (card.get("category") or "US MARKET").strip().upper()[:22]
-    f_cat = ImageFont.truetype(fb, 18)
-    cat_txt = f"{cat}  •  {slide_idx}/{total_slides}"
-    draw.text((pad, 106), cat_txt, font=f_cat, fill=(251, 191, 36))
-    ts_top = now_bkk.strftime("%H:%M น.")
-    f_ts_top = ImageFont.truetype(fr, 18)
-    draw.text((W - pad - draw.textlength(ts_top, font=f_ts_top), 106), ts_top, font=f_ts_top, fill=(203, 213, 225))
-
-    # 2. Crisp Bold Thai Headline (white with subtle drop shadow)
-    y = 144
-    f_h = ImageFont.truetype(fb, 42)
+    # 3. Two-Tone Bold Thai Headline (Line 1 White, Line 2-3 Gold)
+    y = 104
+    f_h = ImageFont.truetype(fb, 46)
     headline = (card.get("headline_th") or "อัปเดตข่าวตลาดหุ้นสหรัฐฯ ล่าสุด").strip()
-    for ln in _wrap_text_px(draw, headline, f_h, W - pad * 2)[:3]:
-        draw.text((pad + 2, y + 2), ln, font=f_h, fill=(0, 0, 0, 210))
-        draw.text((pad, y), ln, font=f_h, fill=(255, 255, 255))
-        y += 56
+    h_lines = _wrap_text_px(draw, headline, f_h, W - pad * 2)[:3]
+    for idx_ln, ln in enumerate(h_lines):
+        col = (255, 255, 255) if idx_ln == 0 else (251, 191, 36)
+        tw = draw.textlength(ln, font=f_h)
+        lx = max(pad, (W - tw) // 2)
+        draw.text((lx + 2, y + 3), ln, font=f_h, fill=(0, 0, 0, 225))
+        draw.text((lx, y), ln, font=f_h, fill=col)
+        y += 58
 
-    # 3. Middle Live 1M Chart Panel (shown when hero photo absent OR chart_symbol provided)
-    chart_sym = (card.get("chart_symbol") or "").strip()
-    if hero_photo is None or chart_sym:
-        chart_y = max(y + 22, 345)
-        chart_h = 270
-        chart_img = _render_live_chart_dark(chart_sym or "^GSPC", W - pad * 2, chart_h, fb, fr)
-        if chart_img is not None:
-            canvas.paste(chart_img, (pad, chart_y), chart_img)
-            draw = ImageDraw.Draw(canvas)
-            draw.rounded_rectangle([pad, chart_y, W - pad, chart_y + chart_h], radius=20, outline=(148, 163, 184, 110), width=2)
+    # Middle area (y ~280..790) stays OPEN so the photorealistic scene breathes cleanly!
 
-    # 4. Bottom Dark Glassmorphism KPI Card
+    # 4. Sleek Dark Glassmorphism KPI Card at bottom
     metric_label = (card.get("metric_label") or "").strip()
     metric_big = (card.get("metric_big") or "").strip()
     metric_badge = (card.get("metric_badge") or "").strip()
     metric_comp = (card.get("metric_compare") or "").strip()
 
-    is_neg = "-" in metric_badge
-    border_col = (239, 68, 68, 210) if is_neg else (34, 197, 94, 210)
-    box_y = 660
-    box_h = 235
-    draw.rounded_rectangle([pad, box_y, W - pad, box_y + box_h], radius=20, fill=(15, 23, 42, 232), outline=border_col, width=2)
+    is_neg = "-" in metric_badge or any(w in metric_badge.lower() for w in ("miss", "weak", "down", "drop", "cut", "fall", "low"))
+    border_col = (239, 68, 68, 220) if is_neg else (34, 197, 94, 220)
+    box_y = 815
+    box_h = 205
+    draw.rounded_rectangle([pad, box_y, W - pad, box_y + box_h], radius=20, fill=(10, 15, 28, 228), outline=border_col, width=2)
 
     main_kpi = f"{metric_label} {metric_big}".strip() if metric_label and metric_label not in metric_big else (metric_big or metric_label or "MARKET")
-    kpi_sz = 42 if len(main_kpi) <= 13 else (32 if len(main_kpi) <= 19 else 27)
+    kpi_sz = 40 if len(main_kpi) <= 13 else (32 if len(main_kpi) <= 19 else 26)
     f_kpi = ImageFont.truetype(fb, kpi_sz)
-    draw.text((pad + 24, box_y + 24), main_kpi[:28], font=f_kpi, fill=(255, 255, 255))
+    draw.text((pad + 24, box_y + 22), main_kpi[:28], font=f_kpi, fill=(255, 255, 255))
 
     if metric_badge:
         badge_bg = (220, 38, 38, 255) if is_neg else (22, 163, 74, 255)
-        f_bdg = ImageFont.truetype(fb, 26)
-        bw = int(draw.textlength(metric_badge, font=f_bdg)) + 30
-        draw.rounded_rectangle([W - pad - bw - 22, box_y + 24, W - pad - 22, box_y + 72], radius=10, fill=badge_bg)
-        draw.text((W - pad - bw - 7, box_y + 32), metric_badge, font=f_bdg, fill=(255, 255, 255))
+        f_bdg = ImageFont.truetype(fb, 25)
+        bw = int(draw.textlength(metric_badge, font=f_bdg)) + 28
+        draw.rounded_rectangle([W - pad - bw - 22, box_y + 22, W - pad - 22, box_y + 68], radius=10, fill=badge_bg)
+        draw.text((W - pad - bw - 8, box_y + 30), metric_badge, font=f_bdg, fill=(255, 255, 255))
 
     if metric_comp:
-        f_comp = ImageFont.truetype(fr, 22)
-        for ci, cln in enumerate(_wrap_text_px(draw, metric_comp, f_comp, W - pad * 2 - 48)[:2]):
-            draw.text((pad + 24, box_y + 92 + ci * 30), cln, font=f_comp, fill=(203, 213, 225))
+        f_comp = ImageFont.truetype(fr, 21)
+        draw.text((pad + 24, box_y + 84), metric_comp[:54], font=f_comp, fill=(203, 213, 225))
 
-    # Mini live cross-asset strip inside KPI box bottom
     assets = (market_snap or {}).get("assets") or {}
     mini_parts = []
     for lbl, key, is_y in [("S&P", "S&P 500", False), ("BTC", "Bitcoin (BTC)", False), ("10Y", "US 10Y Yield", True)]:
@@ -909,24 +955,24 @@ def render_editorial_card_9x16(
         elif it.get("change_pct") is not None:
             mini_parts.append(f"{lbl} {it['change_pct']:+.2f}%")
     if mini_parts:
-        draw.line([(pad + 24, box_y + 174), (W - pad - 24, box_y + 174)], fill=(51, 65, 85, 190), width=1)
-        draw.text((pad + 24, box_y + 188), "  |  ".join(mini_parts), font=ImageFont.truetype(fb, 20), fill=(148, 163, 184))
+        draw.line([(pad + 24, box_y + 142), (W - pad - 24, box_y + 142)], fill=(51, 65, 85, 190), width=1)
+        draw.text((pad + 24, box_y + 156), "  |  ".join(mini_parts), font=ImageFont.truetype(fb, 20), fill=(148, 163, 184))
 
-    # 5. Takeaway Block below KPI Card
+    # 5. Concise 1-2 line Takeaway below KPI Card
     why = (card.get("why_matters") or "").strip()
-    ty = box_y + box_h + 30
+    ty = box_y + box_h + 24
     if why:
-        f_why = ImageFont.truetype(fr, 25)
-        why_lines = _wrap_text_px(draw, why, f_why, W - pad * 2 - 28)[:4]
-        draw.rounded_rectangle([pad, ty + 4, pad + 6, ty + len(why_lines) * 38 + 4], radius=3, fill=(220, 38, 38, 255))
+        f_why = ImageFont.truetype(fr, 23)
+        why_lines = _wrap_text_px(draw, why, f_why, W - pad * 2)[:2]
         for ln in why_lines:
-            draw.text((pad + 22, ty), ln, font=f_why, fill=(241, 245, 249))
-            ty += 38
+            tw = draw.textlength(ln, font=f_why)
+            draw.text((max(pad, (W - tw) // 2), ty), ln, font=f_why, fill=(226, 232, 240))
+            ty += 34
 
     # 6. Footer
-    draw.line([(pad, H - 78), (W - pad, H - 78)], fill=(51, 65, 85, 200), width=1)
+    draw.line([(pad, H - 72), (W - pad, H - 72)], fill=(51, 65, 85, 200), width=1)
     src_str = f"{format_thai_date(now_bkk)} | {now_bkk.strftime('%H:%M น.')}  •  ที่มา: {(card.get('source') or 'Market Sources').strip()}"
-    draw.text((pad, H - 54), src_str[:64], font=ImageFont.truetype(fr, 18), fill=(148, 163, 184))
+    draw.text((pad, H - 50), src_str[:64], font=ImageFont.truetype(fr, 18), fill=(148, 163, 184))
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     canvas.convert("RGB").save(output_path, format="PNG", optimize=True)
