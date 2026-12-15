@@ -272,7 +272,12 @@ def _check_x_public_accounts() -> tuple[list[dict], bool]:
     handles = [
         ("WatcherGuru", "X_Headline_Aggregator"),
         ("DeItaone", "X_Headline_Aggregator"),
+        ("FirstSquawk", "X_Headline_Aggregator"),
+        ("NickTimiraos", "X_WSJ_Fed_Reporter"),
+        ("KobeissiLetter", "X_Macro_Analysis"),
         ("AnnaEconomist", "X_Economist_Commentary"),
+        ("EarningsWhispers", "X_US_Earnings"),
+        ("dnystedt", "X_Asia_Semiconductors"),
     ]
     nitter_mirrors = [
         "https://xcancel.com/{h}/rss",
@@ -325,8 +330,13 @@ def collect_news_bundle(last_sent_iso: str, recent_urls: list[str]) -> tuple[lis
         ("https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114", "CNBC Top News", 12),
         ("https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258", "CNBC Economy", 10),
         ("https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910", "CNBC Tech", 10),
+        ("https://feeds.content.dowjones.com/public/rss/MW_topstories", "MarketWatch Top", 10),
+        ("https://feeds.content.dowjones.com/public/rss/mw_marketpulse", "MarketWatch Pulse", 10),
+        ("https://seekingalpha.com/market_currents.xml", "Seeking Alpha News", 10),
+        ("https://www.coindesk.com/arc/outboundfeeds/rss/", "CoinDesk", 6),
         (f"https://news.google.com/rss/search?q={quote_plus('site:reuters.com/markets OR site:reuters.com/business when:1d')}&hl=en-US&gl=US&ceid=US:en", "Reuters", 14),
         (f"https://news.google.com/rss/search?q={quote_plus('site:bloomberg.com markets OR fed OR stocks OR ai when:1d')}&hl=en-US&gl=US&ceid=US:en", "Bloomberg (Headline/Snippet Only)", 12),
+        (f"https://news.google.com/rss/search?q={quote_plus('site:trendforce.com OR site:digitimes.com semiconductor OR AI OR TSMC OR memory when:2d')}&hl=en-US&gl=US&ceid=US:en", "TrendForce / DigiTimes", 8),
         ("https://www.federalreserve.gov/feeds/press_all.xml", "Federal Reserve Official", 6),
         ("https://www.sec.gov/news/pressreleases.rss", "SEC Official", 6),
     ]
@@ -366,8 +376,8 @@ def collect_news_bundle(last_sent_iso: str, recent_urls: list[str]) -> tuple[lis
 
     # Try fetching og:image for top direct news articles
     fetched_imgs = 0
-    for it in cleaned[:12]:
-        if fetched_imgs >= 4:
+    for it in cleaned[:20]:
+        if fetched_imgs >= 8:
             break
         if "news.google.com" not in it["url"] and "federalreserve.gov" not in it["url"]:
             img = fetch_og_image(it["url"])
@@ -395,7 +405,7 @@ SYSTEM_PROMPT = """คุณคือบรรณาธิการข่าว�
 1. บรรทัดแรก (ตัวเข้ม):
 <b>📌 ข่าวลงทุนรอบ [เวลาไทย เช่น 18:00 น.] | [วัน เดือน ปี ไทย]</b>
 2. บรรทัดถัดมา: สรุปภาพรวมหนึ่งประโยค เปิดด้วยเรื่องสำคัญที่สุด และบอกทันทีว่าทำไมคนถือหุ้นสหรัฐฯ ต้องสนใจ
-3. เรียงข่าวสำคัญที่สุดขึ้นก่อน (3–4 ข่าวที่มีน้ำหนักจริง ตัดข่าวหยุมหยิมทิ้ง)
+3. เรียงข่าวสำคัญที่สุดขึ้นก่อน (3–5 ข่าวที่มีน้ำหนักจริง สูงสุดไม่เกิน 6 ข่าวในวันที่ข่าวใหญ่เยอะจริง และคุมความยาวข้อความรวมไม่เกิน 4,000 ตัวอักษร)
    - พาดหัวแต่ละข่าวต้องใส่ตัวเข้มด้วย <b>...</b> ให้เด่นชัด เช่น <b>1. NVIDIA ร่วง 7.35% กดดันกลุ่มชิปและ Nasdaq</b>
    - ตามด้วย 5 บรรทัดมีเลข 1–5 ชัดเจน (ไม่ใส่ตัวเข้มมั่วกลางประโยค):
      1. เกิดอะไรขึ้น และมีอะไรที่เราเพิ่งรู้ในรอบนี้
@@ -416,7 +426,7 @@ SYSTEM_PROMPT = """คุณคือบรรณาธิการข่าว�
    - ถ้ามีโพสต์ X ให้แยกชัดว่าเป็นโพสต์รวมพาดหัว / ความเห็นนักเศรษฐศาสตร์ / ประกาศทางการ
    - อย่าให้ข่าวซ้ำกับ `recently_sent_headlines` เว้นแต่มีข้อมูลใหม่ชัดเจน (และต้องระบุว่าเพิ่มอะไร)
    - ถ้าไม่มีข่าวใหม่ที่มีน้ำหนักจริง ให้ตอบสั้น ๆ ว่า: "รอบนี้ยังไม่มีข่าวใหม่ที่เปลี่ยนภาพตลาด" แล้วบอกว่านัดหมายสำคัญถัดไปคืออะไร
-6. บรรทัดท้ายสุด (แยกด้วยตัวคั่น `===CARDS_JSON===`) ให้ส่ง JSON Array 1 ชุด สำหรับสร้าง **ภาพการ์ดแนวตั้ง 9:16 ครบทุกข่าวที่เล่าในรอบนี้** (1 การ์ดต่อ 1 ข่าว สูงสุด 4 การ์ด, ภาษาข่าวสั้นคมแบบ No AI Slop):
+6. บรรทัดท้ายสุด (แยกด้วยตัวคั่น `===CARDS_JSON===`) ให้ส่ง JSON Array 1 ชุด สำหรับสร้าง **ภาพการ์ดข่าว BREAKING NEWS 9:16 ครบทุกข่าวที่เล่าในรอบนี้** (1 การ์ดต่อ 1 ข่าว สูงสุด 5 การ์ด, ภาษาข่าวสั้นคมแบบ No AI Slop):
 ===CARDS_JSON===
 [
   {
@@ -481,7 +491,7 @@ def generate_digest_with_gemini(
             ],
             "generationConfig": {
                 "temperature": 0.25,
-                "maxOutputTokens": 4096,
+                "maxOutputTokens": 12288,
             },
         }
         for attempt in range(2):
@@ -517,7 +527,7 @@ def generate_digest_with_gemini(
                             if m_arr:
                                 parsed = json.loads(m_arr.group(0))
                                 if isinstance(parsed, list):
-                                    cards_list = [c for c in parsed if isinstance(c, dict)][:5]
+                                    cards_list = [c for c in parsed if isinstance(c, dict)][:6]
                             elif m_obj:
                                 parsed = json.loads(m_obj.group(0))
                                 if isinstance(parsed, dict):
@@ -685,6 +695,107 @@ def _rounded_photo(url: str, width: int, height: int) -> "Image.Image | None":
         return None
 
 
+def _render_live_chart_dark(symbol: str, width: int, height: int, fb: str, fr: str) -> "Image.Image | None":
+    """Render sleek dark-glass 1M price chart for the BREAKING NEWS card."""
+    if yf is None or Image is None or not symbol:
+        return None
+    try:
+        hist = yf.Ticker(symbol).history(period="1mo", interval="1d")
+        if hist.empty or len(hist) < 3:
+            return None
+        closes = [float(x) for x in hist["Close"].tolist()]
+        dates = [d.strftime("%d %b") for d in hist.index]
+    except Exception:
+        return None
+
+    is_up = closes[-1] >= closes[0]
+    accent = (52, 211, 153) if is_up else (248, 113, 113)
+    chart = Image.new("RGBA", (width, height), (15, 23, 42, 215))
+    draw = ImageDraw.Draw(chart)
+
+    f_lbl = ImageFont.truetype(fb, 20)
+    f_ax = ImageFont.truetype(fr, 16)
+    chg_1m = ((closes[-1] - closes[0]) / closes[0] * 100.0) if closes[0] else 0.0
+    hdr = f"{symbol}  •  1M ({chg_1m:+.2f}%)"
+    draw.text((22, 14), hdr, font=f_lbl, fill=(226, 232, 240))
+
+    pad_l, pad_r, pad_t, pad_b = 22, 22, 48, 34
+    cw = width - pad_l - pad_r
+    ch = height - pad_t - pad_b
+    mn, mx = min(closes), max(closes)
+    span = (mx - mn) or 1.0
+
+    for g in range(3):
+        gy = pad_t + int(ch * g / 2)
+        draw.line([(pad_l, gy), (pad_l + cw, gy)], fill=(51, 65, 85, 160), width=1)
+
+    pts = [
+        (pad_l + (cw * i / (len(closes) - 1)), pad_t + ch - ((v - mn) / span) * ch)
+        for i, v in enumerate(closes)
+    ]
+
+    area_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    ad = ImageDraw.Draw(area_layer)
+    ad.polygon(pts + [(pts[-1][0], pad_t + ch), (pts[0][0], pad_t + ch)], fill=accent + (55,))
+    chart = Image.alpha_composite(chart, area_layer)
+    draw = ImageDraw.Draw(chart)
+
+    draw.line(pts, fill=accent, width=4, joint="curve")
+    lx, ly = pts[-1]
+    draw.ellipse([lx - 7, ly - 7, lx + 7, ly + 7], fill=accent, outline=(255, 255, 255), width=2)
+
+    for idx in [0, len(dates) // 2, len(dates) - 1]:
+        tx = pad_l + (cw * idx / (len(closes) - 1))
+        lbl = dates[idx]
+        tw = draw.textlength(lbl, font=f_ax)
+        draw.text((max(pad_l, min(tx - tw / 2, pad_l + cw - tw)), pad_t + ch + 8), lbl, font=f_ax, fill=(148, 163, 184))
+
+    mask = Image.new("L", (width, height), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, width, height], radius=20, fill=255)
+    out = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    out.paste(chart, (0, 0), mask)
+    return out
+
+
+def _fetch_cover_photo(url: str, width: int, height: int) -> "Image.Image | None":
+    if not url or not url.startswith("http"):
+        return None
+    try:
+        r = requests.get(url, headers=HTTP_HEADERS, timeout=10)
+        if r.status_code != 200:
+            return None
+        photo = Image.open(io.BytesIO(r.content)).convert("RGB")
+        if photo.width < 280 or photo.height < 160:
+            return None
+        scale = max(width / photo.width, height / photo.height)
+        photo = photo.resize((int(photo.width * scale), int(photo.height * scale)), Image.LANCZOS)
+        left = (photo.width - width) // 2
+        top = (photo.height - height) // 2
+        return photo.crop((left, top, left + width, top + height)).convert("RGBA")
+    except Exception:
+        return None
+
+
+def _build_dark_scrim(width: int, height: int) -> "Image.Image":
+    """Create vertical dark editorial gradient overlay so white text pops over any hero photo."""
+    scrim = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(scrim)
+    for y in range(height):
+        ratio = y / max(1, height - 1)
+        if ratio < 0.36:
+            # Strong dark top for badge + headline
+            alpha = int(235 - (ratio / 0.36) * 95)
+        elif ratio < 0.56:
+            # Clear middle window to show hero photo / chart
+            alpha = 115
+        else:
+            # Deep dark bottom for KPI card + takeaway + footer
+            t = (ratio - 0.56) / 0.44
+            alpha = int(135 + t * 112)
+        sd.line([(0, y), (width, y)], fill=(8, 13, 24, min(248, max(85, alpha))))
+    return scrim
+
+
 def render_editorial_card_9x16(
     card: dict,
     market_snap: dict,
@@ -693,7 +804,7 @@ def render_editorial_card_9x16(
     total_slides: int,
     output_path: Path,
 ) -> Path | None:
-    """Render 1080x1920 (9:16) FT / Standard Wealth Light Magazine card with top live Market Ticker Strip."""
+    """Render 720x1280 (9:16) dark cinematic BREAKING NEWS card matching Gemini app editorial quality."""
     if Image is None:
         return None
     fb = _find_thai_font(bold=True)
@@ -701,121 +812,165 @@ def render_editorial_card_9x16(
     if not fb:
         return None
 
-    W, H = 1080, 1920
-    # Warm editorial cream paper
-    img = Image.new("RGB", (W, H), (249, 246, 240))
-    draw = ImageDraw.Draw(img)
+    W, H = 720, 1280
+    # Base dark studio canvas with subtle financial grid lines
+    canvas = Image.new("RGBA", (W, H), (11, 17, 32, 255))
+    cd = ImageDraw.Draw(canvas)
+    for gx in range(0, W, 60):
+        cd.line([(gx, 0), (gx, H)], fill=(24, 34, 56, 120), width=1)
+    for gy in range(0, H, 60):
+        cd.line([(0, gy), (W, gy)], fill=(24, 34, 56, 120), width=1)
 
-    # 1. Top Crimson Editorial Strip
-    draw.rectangle([0, 0, W, 16], fill=(185, 28, 28))
+    # Full-bleed real article photo if available
+    hero_photo = _fetch_cover_photo(card.get("image_url") or "", W, H)
+    if hero_photo is not None:
+        canvas = Image.alpha_composite(canvas, hero_photo)
 
-    # 2. Live Market Ticker Bar (Dark Navy, just like Style A!)
-    draw.rectangle([0, 16, W, 138], fill=(15, 23, 42))
-    assets = (market_snap or {}).get("assets") or {}
-    ticker_specs = [
-        ("S&P 500", "S&P 500", False),
-        ("Nasdaq", "Nasdaq", False),
-        ("US 10Y", "US 10Y Yield", True),
-        ("Gold", "Gold", False),
-        ("BTC", "Bitcoin (BTC)", False),
-    ]
-    f_tk_lbl = ImageFont.truetype(fr, 22)
-    f_tk_val = ImageFont.truetype(fb, 26)
-    col_w = (W - 60) // len(ticker_specs)
-    for i, (short_lbl, key, is_yield) in enumerate(ticker_specs):
-        tx = 36 + i * col_w
-        item = assets.get(key) or {}
-        chg = item.get("change_pct")
-        price = item.get("price")
-        if is_yield and price is not None:
-            val_str = f"{price:.2f}%"
-            val_col = (251, 191, 36)
-        elif chg is not None:
-            val_str = f"{chg:+.2f}%"
-            val_col = (52, 211, 153) if chg >= 0 else (248, 113, 113)
-        else:
-            val_str = "--"
-            val_col = (148, 163, 184)
-        draw.text((tx, 38), short_lbl, font=f_tk_lbl, fill=(148, 163, 184))
-        draw.text((tx, 74), val_str, font=f_tk_val, fill=val_col)
+    # Dark vignette scrim for crisp readability
+    canvas = Image.alpha_composite(canvas, _build_dark_scrim(W, H))
+    draw = ImageDraw.Draw(canvas)
 
-    pad = 64
-    # 3. Masthead Row
-    cat = (card.get("category") or "US MARKET").strip().upper()[:24]
-    draw.text((pad, 174), f"US MARKET BRIEF  •  {cat}", font=ImageFont.truetype(fb, 28), fill=(185, 28, 28))
-    ts = f"{now_bkk.strftime('%H:%M น.')} | {format_thai_date(now_bkk)}  ({slide_idx}/{total_slides})"
-    f_ts = ImageFont.truetype(fr, 26)
-    draw.text((W - pad - draw.textlength(ts, font=f_ts), 176), ts, font=f_ts, fill=(100, 116, 139))
-    draw.line([(pad, 226), (W - pad, 226)], fill=(203, 213, 225), width=2)
+    pad = 40
+    # 1. Top Crimson BREAKING NEWS Pill (centered)
+    badge_w, badge_h = 264, 46
+    bx0 = (W - badge_w) // 2
+    draw.rounded_rectangle([bx0 - 3, 34, bx0 + badge_w + 3, 34 + badge_h + 6], radius=14, fill=(127, 29, 29, 180))
+    draw.rounded_rectangle([bx0, 36, bx0 + badge_w, 36 + badge_h], radius=12, fill=(205, 29, 29, 255), outline=(252, 165, 165, 190), width=2)
+    f_bn = ImageFont.truetype(fb, 22)
+    bn_txt = "BREAKING NEWS"
+    bn_w = draw.textlength(bn_txt, font=f_bn)
+    draw.text(((W - bn_w) // 2, 47), bn_txt, font=f_bn, fill=(255, 255, 255))
 
-    # 4. Crisp Bold Thai Headline
-    y = 264
-    f_h = ImageFont.truetype(fb, 60)
+    # Category + slide counter strip
+    cat = (card.get("category") or "US MARKET").strip().upper()[:22]
+    f_cat = ImageFont.truetype(fb, 18)
+    cat_txt = f"{cat}  •  {slide_idx}/{total_slides}"
+    draw.text((pad, 106), cat_txt, font=f_cat, fill=(251, 191, 36))
+    ts_top = now_bkk.strftime("%H:%M น.")
+    f_ts_top = ImageFont.truetype(fr, 18)
+    draw.text((W - pad - draw.textlength(ts_top, font=f_ts_top), 106), ts_top, font=f_ts_top, fill=(203, 213, 225))
+
+    # 2. Crisp Bold Thai Headline (white with subtle drop shadow)
+    y = 144
+    f_h = ImageFont.truetype(fb, 42)
     headline = (card.get("headline_th") or "อัปเดตข่าวตลาดหุ้นสหรัฐฯ ล่าสุด").strip()
     for ln in _wrap_text_px(draw, headline, f_h, W - pad * 2)[:3]:
-        draw.text((pad, y), ln, font=f_h, fill=(15, 23, 42))
-        y += 82
+        draw.text((pad + 2, y + 2), ln, font=f_h, fill=(0, 0, 0, 210))
+        draw.text((pad, y), ln, font=f_h, fill=(255, 255, 255))
+        y += 56
 
-    # 5. Visual Block: Live 1M Price Chart (preferred for ticker stories) or Real News Photo
-    y = max(y + 24, 530)
-    vis_w, vis_h = W - pad * 2, 540
+    # 3. Middle Live 1M Chart Panel (shown when hero photo absent OR chart_symbol provided)
     chart_sym = (card.get("chart_symbol") or "").strip()
-    visual = None
-    if chart_sym:
-        visual = _render_live_chart_light(chart_sym, vis_w, vis_h, fb, fr)
-    if visual is None and card.get("image_url"):
-        visual = _rounded_photo(card.get("image_url"), vis_w, vis_h)
-    if visual is None:
-        visual = _render_live_chart_light("^GSPC", vis_w, vis_h, fb, fr)
+    if hero_photo is None or chart_sym:
+        chart_y = max(y + 22, 345)
+        chart_h = 270
+        chart_img = _render_live_chart_dark(chart_sym or "^GSPC", W - pad * 2, chart_h, fb, fr)
+        if chart_img is not None:
+            canvas.paste(chart_img, (pad, chart_y), chart_img)
+            draw = ImageDraw.Draw(canvas)
+            draw.rounded_rectangle([pad, chart_y, W - pad, chart_y + chart_h], radius=20, outline=(148, 163, 184, 110), width=2)
 
-    if visual is not None:
-        img.paste(visual, (pad, y), visual)
-        draw.rounded_rectangle([pad, y, W - pad, y + vis_h], radius=24, outline=(203, 213, 225), width=2)
-    y += vis_h + 44
-
-    # 6. High-Contrast Deep Navy KPI Box
+    # 4. Bottom Dark Glassmorphism KPI Card
     metric_label = (card.get("metric_label") or "").strip()
     metric_big = (card.get("metric_big") or "").strip()
     metric_badge = (card.get("metric_badge") or "").strip()
     metric_comp = (card.get("metric_compare") or "").strip()
 
-    box_h = 228
-    draw.rounded_rectangle([pad, y, W - pad, y + box_h], radius=22, fill=(15, 23, 42))
-    main_kpi = f"{metric_label}  {metric_big}".strip() if metric_label and metric_label not in metric_big else (metric_big or metric_label or "MARKET UPDATE")
-    f_kpi = ImageFont.truetype(fb, 66 if len(main_kpi) <= 14 else 52)
-    draw.text((pad + 38, y + 32), main_kpi[:22], font=f_kpi, fill=(255, 255, 255))
+    is_neg = "-" in metric_badge
+    border_col = (239, 68, 68, 210) if is_neg else (34, 197, 94, 210)
+    box_y = 660
+    box_h = 235
+    draw.rounded_rectangle([pad, box_y, W - pad, box_y + box_h], radius=20, fill=(15, 23, 42, 232), outline=border_col, width=2)
+
+    main_kpi = f"{metric_label} {metric_big}".strip() if metric_label and metric_label not in metric_big else (metric_big or metric_label or "MARKET")
+    kpi_sz = 42 if len(main_kpi) <= 13 else (32 if len(main_kpi) <= 19 else 27)
+    f_kpi = ImageFont.truetype(fb, kpi_sz)
+    draw.text((pad + 24, box_y + 24), main_kpi[:28], font=f_kpi, fill=(255, 255, 255))
 
     if metric_badge:
-        is_neg = "-" in metric_badge
-        badge_bg = (220, 38, 38) if is_neg else (22, 163, 74)
-        f_bdg = ImageFont.truetype(fb, 38)
-        bw = int(draw.textlength(metric_badge, font=f_bdg)) + 48
-        draw.rounded_rectangle([W - pad - bw - 32, y + 36, W - pad - 32, y + 104], radius=14, fill=badge_bg)
-        draw.text((W - pad - bw - 8, y + 48), metric_badge, font=f_bdg, fill=(255, 255, 255))
+        badge_bg = (220, 38, 38, 255) if is_neg else (22, 163, 74, 255)
+        f_bdg = ImageFont.truetype(fb, 26)
+        bw = int(draw.textlength(metric_badge, font=f_bdg)) + 30
+        draw.rounded_rectangle([W - pad - bw - 22, box_y + 24, W - pad - 22, box_y + 72], radius=10, fill=badge_bg)
+        draw.text((W - pad - bw - 7, box_y + 32), metric_badge, font=f_bdg, fill=(255, 255, 255))
 
     if metric_comp:
-        draw.text((pad + 38, y + 148), metric_comp[:54], font=ImageFont.truetype(fr, 30), fill=(203, 213, 225))
-    y += box_h + 48
+        f_comp = ImageFont.truetype(fr, 22)
+        for ci, cln in enumerate(_wrap_text_px(draw, metric_comp, f_comp, W - pad * 2 - 48)[:2]):
+            draw.text((pad + 24, box_y + 92 + ci * 30), cln, font=f_comp, fill=(203, 213, 225))
 
-    # 7. Clean Newsroom Takeaway (with crimson left accent bar)
+    # Mini live cross-asset strip inside KPI box bottom
+    assets = (market_snap or {}).get("assets") or {}
+    mini_parts = []
+    for lbl, key, is_y in [("S&P", "S&P 500", False), ("BTC", "Bitcoin (BTC)", False), ("10Y", "US 10Y Yield", True)]:
+        it = assets.get(key) or {}
+        if is_y and it.get("price") is not None:
+            mini_parts.append(f"{lbl} {it['price']:.2f}%")
+        elif it.get("change_pct") is not None:
+            mini_parts.append(f"{lbl} {it['change_pct']:+.2f}%")
+    if mini_parts:
+        draw.line([(pad + 24, box_y + 174), (W - pad - 24, box_y + 174)], fill=(51, 65, 85, 190), width=1)
+        draw.text((pad + 24, box_y + 188), "  |  ".join(mini_parts), font=ImageFont.truetype(fb, 20), fill=(148, 163, 184))
+
+    # 5. Takeaway Block below KPI Card
     why = (card.get("why_matters") or "").strip()
+    ty = box_y + box_h + 30
     if why:
-        f_why = ImageFont.truetype(fr, 36)
-        why_lines = _wrap_text_px(draw, why, f_why, W - pad * 2 - 44)[:4]
-        block_h = max(130, len(why_lines) * 54 + 34)
-        draw.rounded_rectangle([pad, y, pad + 10, y + block_h], radius=5, fill=(185, 28, 28))
-        wy = y + 10
+        f_why = ImageFont.truetype(fr, 25)
+        why_lines = _wrap_text_px(draw, why, f_why, W - pad * 2 - 28)[:4]
+        draw.rounded_rectangle([pad, ty + 4, pad + 6, ty + len(why_lines) * 38 + 4], radius=3, fill=(220, 38, 38, 255))
         for ln in why_lines:
-            draw.text((pad + 34, wy), ln, font=f_why, fill=(30, 41, 59))
-            wy += 54
+            draw.text((pad + 22, ty), ln, font=f_why, fill=(241, 245, 249))
+            ty += 38
 
-    # 8. Footer
-    draw.line([(pad, H - 125), (W - pad, H - 125)], fill=(203, 213, 225), width=2)
-    src_str = f"แหล่งข่าว: {(card.get('source') or 'Market Sources').strip()}"
-    draw.text((pad, H - 92), src_str, font=ImageFont.truetype(fr, 28), fill=(100, 116, 139))
+    # 6. Footer
+    draw.line([(pad, H - 78), (W - pad, H - 78)], fill=(51, 65, 85, 200), width=1)
+    src_str = f"{format_thai_date(now_bkk)} | {now_bkk.strftime('%H:%M น.')}  •  ที่มา: {(card.get('source') or 'Market Sources').strip()}"
+    draw.text((pad, H - 54), src_str[:64], font=ImageFont.truetype(fr, 18), fill=(148, 163, 184))
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    img.save(output_path, format="PNG", optimize=True)
+    canvas.convert("RGB").save(output_path, format="PNG", optimize=True)
+    return output_path
+
+
+def stitch_collage_cards(card_paths: list[Path], output_path: Path) -> Path | None:
+    """Combine all 9:16 cards into one equal-sized left-to-right collage image (no Telegram edge cropping)."""
+    valid = [p for p in card_paths if p and p.exists()]
+    if Image is None or not valid:
+        return None
+    if len(valid) == 1:
+        return valid[0]
+
+    imgs = [Image.open(p).convert("RGB") for p in valid[:6]]
+    cw, ch = imgs[0].size
+    gap = 24
+    margin = 28
+    n = len(imgs)
+
+    if n <= 3:
+        cols, rows = n, 1
+    elif n == 4:
+        cols, rows = 2, 2
+    else:
+        cols, rows = 3, 2
+
+    out_w = margin * 2 + cols * cw + (cols - 1) * gap
+    out_h = margin * 2 + rows * ch + (rows - 1) * gap
+    collage = Image.new("RGB", (out_w, out_h), (9, 14, 26))
+
+    for idx, im in enumerate(imgs):
+        r = idx // cols
+        c = idx % cols
+        # Center incomplete bottom row if e.g. 5 cards in 2x3 grid
+        row_count = cols if (r < rows - 1 or n % cols == 0) else (n % cols)
+        row_w = row_count * cw + (row_count - 1) * gap
+        start_x = (out_w - row_w) // 2
+        x = start_x + c * (cw + gap)
+        y = margin + r * (ch + gap)
+        collage.paste(im, (x, y))
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    collage.save(output_path, format="PNG", optimize=True)
     return output_path
 
 
@@ -824,13 +979,24 @@ def render_editorial_card_9x16(
 # ---------------------------------------------------------------------------
 
 def _sanitize_telegram_html(text: str) -> str:
-    """Escape raw HTML chars while preserving clean <b>...</b> tags (and converting accidental **bold**)."""
+    """Escape raw HTML chars while preserving clean <b>...</b> and <a href="...">...</a> tags."""
     # Convert accidental **text** into <b>text</b>
     t = re.sub(r"\*\*([^\n*]{2,140})\*\*", r"<b>\1</b>", text)
+    # Protect <a href="..."> and </a>
+    links: list[str] = []
+    def _save_link(m: re.Match) -> str:
+        idx = len(links)
+        links.append(m.group(1))
+        return f"\x00A_OPEN_{idx}\x00"
+    t = re.sub(r'<a\s+href=["\'](https?://[^"\'\s<>]+)["\']\s*>', _save_link, t, flags=re.I)
+    t = t.replace("</a>", "\x00A_CLOSE\x00")
     # Protect <b> and </b> temporarily
     t = t.replace("<b>", "\x00B_OPEN\x00").replace("</b>", "\x00B_CLOSE\x00")
     t = html_lib.escape(t)
     t = t.replace("\x00B_OPEN\x00", "<b>").replace("\x00B_CLOSE\x00", "</b>")
+    t = t.replace("\x00A_CLOSE\x00", "</a>")
+    for idx, url in enumerate(links):
+        t = t.replace(f"\x00A_OPEN_{idx}\x00", f'<a href="{html_lib.escape(url, quote=True)}">')
     # Ensure balanced <b> tags
     opens = t.count("<b>")
     closes = t.count("</b>")
@@ -987,8 +1153,25 @@ def run_digest(force: bool = False, dry_run: bool = False):
         recent_headlines=state.get("recent_headlines", []),
     )
 
-    # Render 9:16 Light Magazine cards for EVERY story in the round
+    # Fallback: if Gemini omitted ===CARDS_JSON===, build 3 cards from top news_items
+    if not cards_list and news_items:
+        for it in news_items[:3]:
+            cards_list.append({
+                "category": (it.get("source") or "US MARKET").split()[0].upper()[:18],
+                "headline_th": (it.get("title") or "Market Update")[:52],
+                "metric_label": "S&P 500",
+                "metric_big": f"{(market_snap.get('assets', {}).get('S&P 500') or {}).get('price', '--')}",
+                "metric_badge": f"{((market_snap.get('assets', {}).get('S&P 500') or {}).get('change_pct') or 0):+.2f}%",
+                "metric_compare": "อัปเดตตลาดสหรัฐฯ ล่าสุด",
+                "why_matters": (it.get("summary") or it.get("title") or "")[:95],
+                "source": it.get("source") or "Market Sources",
+                "chart_symbol": "^GSPC",
+                "image_url": it.get("og_image") or "",
+            })
+
+    # Render 9:16 dark BREAKING NEWS cards and stitch into 1 equal-sized left-to-right collage
     rendered_paths = []
+    collage_path = None
     if cards_list:
         total = len(cards_list)
         for idx, card in enumerate(cards_list, 1):
@@ -996,10 +1179,12 @@ def run_digest(force: bool = False, dry_run: bool = False):
             p = render_editorial_card_9x16(card, market_snap, now_bkk, idx, total, out_img)
             if p:
                 rendered_paths.append(p)
+        if rendered_paths:
+            collage_path = stitch_collage_cards(rendered_paths, BASE_DIR / "temp_collage.png")
 
     if dry_run:
         print("=== DRY RUN DIGEST ===\n", digest_text)
-        print("=== RENDERED CARDS ===", rendered_paths)
+        print("=== RENDERED COLLAGE ===", collage_path, "from", len(rendered_paths), "cards")
         return
 
     targets = [t for t in [CHANNEL_ID, CHAT_ID] if t]
@@ -1007,14 +1192,15 @@ def run_digest(force: bool = False, dry_run: bool = False):
     album_caption = f"🖼️ สรุปการ์ดข่าวรอบ {slot_hour:02d}:00 น. | {format_thai_date(now_bkk)} ({len(rendered_paths)} ข่าว)"
     for target in dict.fromkeys(targets):
         ok_txt = send_telegram_text(target, digest_text)
-        if rendered_paths:
-            send_telegram_album(target, rendered_paths, caption=album_caption)
+        if collage_path and collage_path.exists():
+            send_telegram_album(target, [collage_path], caption=album_caption)
         if ok_txt:
             sent_any = True
 
-    for p in rendered_paths:
+    for p in rendered_paths + ([collage_path] if collage_path else []):
         try:
-            p.unlink()
+            if p and p.exists():
+                p.unlink()
         except Exception:
             pass
 
