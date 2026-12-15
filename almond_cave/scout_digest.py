@@ -31,7 +31,7 @@ except Exception:
     yf = None
 
 try:
-    from PIL import Image, ImageDraw, ImageFont
+    from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageStat
 except Exception:
     Image = None
 
@@ -51,6 +51,8 @@ BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 CHANNEL_ID = os.getenv("TELEGRAM_CHANNEL_ID", os.getenv("DEST_CHAT_ID", "")).strip()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+PORTFOLIO_TICKERS = [t.strip().upper() for t in os.getenv("PORTFOLIO_TICKERS", "").split(",") if t.strip()]
+WATCHLIST_TICKERS = [t.strip().upper() for t in os.getenv("WATCHLIST_TICKERS", "").split(",") if t.strip()]
 
 BKK = timezone(timedelta(hours=7))
 THAI_MONTHS = [
@@ -199,7 +201,16 @@ def collect_market_snapshot(now_bkk: datetime) -> dict:
             if sym == "^GSPC":
                 try:
                     full_info = t.info or {}
-                    snap["us_market_state"] = full_info.get("marketState", "UNKNOWN")
+                    raw_state = (full_info.get("marketState") or "UNKNOWN").upper()
+                    state_map = {
+                        "PRE": "ก่อนเปิดตลาดสหรัฐฯ (Pre-market)",
+                        "PREPRE": "ก่อนเปิดตลาดสหรัฐฯ (Pre-market)",
+                        "REGULAR": "ระหว่างเวลาซื้อขายตลาดสหรัฐฯ",
+                        "POST": "หลังปิดตลาดสหรัฐฯ (After-hours)",
+                        "POSTPOST": "หลังปิดตลาดสหรัฐฯ (After-hours)",
+                        "CLOSED": "ตลาดสหรัฐฯ ปิดทำการ",
+                    }
+                    snap["us_market_state"] = state_map.get(raw_state, "ตลาดสหรัฐฯ ปิดทำการ")
                 except Exception:
                     pass
             if sym == "BTC-USD":
@@ -207,6 +218,24 @@ def collect_market_snapshot(now_bkk: datetime) -> dict:
             snap["assets"][label] = entry
         except Exception:
             continue
+
+    # Also capture live prices for configured priority tickers (from private env/secrets)
+    if PORTFOLIO_TICKERS:
+        snap["priority_movers"] = {}
+        for sym in PORTFOLIO_TICKERS[:15]:
+            try:
+                t = yf.Ticker(sym)
+                info = t.fast_info or {}
+                price = info.get("lastPrice") or info.get("regularMarketPrice")
+                prev = info.get("previousClose") or info.get("regularMarketPreviousClose")
+                if price is not None:
+                    chg_pct = ((price - prev) / prev * 100.0) if (prev and prev != 0) else None
+                    snap["priority_movers"][sym] = {
+                        "price": round(float(price), 2),
+                        "change_pct": round(float(chg_pct), 2) if chg_pct is not None else None,
+                    }
+            except Exception:
+                continue
     return snap
 
 
@@ -340,6 +369,9 @@ def collect_news_bundle(last_sent_iso: str, recent_urls: list[str]) -> tuple[lis
         ("https://www.federalreserve.gov/feeds/press_all.xml", "Federal Reserve Official", 6),
         ("https://www.sec.gov/news/pressreleases.rss", "SEC Official", 6),
     ]
+    if PORTFOLIO_TICKERS:
+        s_param = ",".join(PORTFOLIO_TICKERS[:15])
+        feeds.insert(0, (f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={s_param}&region=US&lang=en-US", "Yahoo Finance (Priority Stocks)", 14))
 
     raw_items = []
     for url, tag, limit in feeds:
@@ -405,14 +437,15 @@ SYSTEM_PROMPT = """คุณคือบรรณาธิการข่าว�
 1. บรรทัดแรก (ตัวเข้ม):
 <b>📌 ข่าวลงทุนรอบ [เวลาไทย เช่น 18:00 น.] | [วัน เดือน ปี ไทย]</b>
 2. บรรทัดถัดมา: สรุปภาพรวมหนึ่งประโยค เปิดด้วยเรื่องสำคัญที่สุด และบอกทันทีว่าทำไมคนถือหุ้นสหรัฐฯ ต้องสนใจ
-3. เรียงข่าวสำคัญที่สุดขึ้นก่อน (3–5 ข่าวที่มีน้ำหนักจริง สูงสุดไม่เกิน 6 ข่าวในวันที่ข่าวใหญ่เยอะจริง และคุมความยาวข้อความรวมไม่เกิน 4,000 ตัวอักษร)
+3. เรียงข่าวสำคัญที่สุดขึ้นก่อน (3–5 ข่าวที่มีน้ำหนักจริง สูงสุดไม่เกิน 5 ข่าว และคุมความยาวข้อความรวมไม่เกิน 3,900 ตัวอักษรเพื่อให้จบใน 1 ข้อความ Telegram)
+   - หากมีข่าวที่มีน้ำหนักจริงเกี่ยวกับหุ้นใน `priority_tickers` หรือ `watchlist_tickers` ให้หยิบมาจัดอันดับความสำคัญร่วมด้วย
    - พาดหัวแต่ละข่าวต้องใส่ตัวเข้มด้วย <b>...</b> ให้เด่นชัด เช่น <b>1. NVIDIA ร่วง 7.35% กดดันกลุ่มชิปและ Nasdaq</b>
-   - ตามด้วย 5 บรรทัดมีเลข 1–5 ชัดเจน (ไม่ใส่ตัวเข้มมั่วกลางประโยค):
+   - ตามด้วย 5 บรรทัดมีเลข 1–5 ชัดเจน (ไม่ใส่ตัวเข้มมั่วกลางประโยค และใช้สถานะตลาดเป็นภาษาไทยที่อ่านง่าย ห้ามพิมพ์คำย่อระบบเช่น PREPRE):
      1. เกิดอะไรขึ้น และมีอะไรที่เราเพิ่งรู้ในรอบนี้
      2. ตัวเลขจริงเท่าไร เทียบกับอะไร (เช่น เทียบตลาดคาด / ไตรมาสก่อน / ปีก่อน) — เช็กหน่วย %, จุดเปอร์เซ็นต์, basis points (bps) ให้ถูก
      3. อะไรเป็นสาเหตุ และมีหลักฐานอะไร (ถ้ายังไม่รู้ให้บอกตรง ๆ)
      4. หุ้นหรือสินทรัพย์ที่เกี่ยวข้องขยับอย่างไร ระบุสถานะให้ชัด (ฟิวเจอร์ส / ก่อนเปิด / ระหว่างวัน / ราคาปิด / หลังปิด)
-     5. คนถือหุ้นควรตามอะไรต่อ พร้อมลิงก์ตรงไปยังข่าวหรือประกาศต้นทาง 1–2 ลิงก์
+     5. คนถือหุ้นควรตามอะไรต่อ พร้อมลิงก์แบบ HTML คลิกได้ 1–2 ลิงก์ เช่น <a href="URL">CNBC</a> (ห้ามวาง URL ยาวดิบ ๆ)
 4. หัวข้อถัดมา (ตัวเข้ม):
 <b>📌 กระทบอะไรบ้าง</b>
 เลือกข่าวใหญ่ที่สุดของรอบมาเจาะเพิ่ม ตอบ 4 ข้อสั้น ๆ:
@@ -439,8 +472,9 @@ SYSTEM_PROMPT = """คุณคือบรรณาธิการข่าว�
     "why_matters": "สรุปสั้นตรงประเด็น 1-2 บรรทัดแบบคนพูด (ไม่เกิน 95 ตัวอักษร)",
     "source": "Reuters / CNBC",
     "chart_symbol": "NVDA",
+    "source_url": "ใส่ URL ข่าวต้นทางที่ใช้อ้างอิง (เช่น https://www.cnbc.com/...) เพื่อดึงภาพปกข่าวจริง",
     "image_url": "ใส่ og_image URL ถ้ามี หรือค่าว่าง",
-    "scene_prompt": "สั้นๆ ภาษาอังกฤษ 10-15 คำ สำหรับสร้างภาพพื้นหลังข่าวสมจริง เช่น photorealistic dark Wall Street trading floor red monitors dramatic lighting, no text"
+    "scene_prompt": "สั้นๆ ภาษาอังกฤษ 3-5 คำ เช่น Nvidia AI chip server room"
   }
 ]
 หมายเหตุ `chart_symbol`: ใส่ Yahoo Finance ticker ที่ตรงกับข่าวนั้น เช่น NVDA, TSM, AAPL, MSFT, ^GSPC, ^IXIC, ^TNX, GC=F, CL=F, BTC-USD, DX-Y.NYB (ถ้าไม่แน่ใจให้ใส่ ^GSPC)
@@ -466,9 +500,11 @@ def generate_digest_with_gemini(
         "slot_header_required": f"<b>📌 ข่าวลงทุนรอบ {slot_label} | {date_label}</b>",
         "editorial_focus": editorial_focus,
         "x_public_accessible": x_ok,
+        "priority_tickers": PORTFOLIO_TICKERS,
+        "watchlist_tickers": WATCHLIST_TICKERS,
         "market_snapshot": market_snap,
         "recently_sent_headlines_avoid_repeating": recent_headlines[-25:],
-        "news_candidates": news_items[:35],
+        "news_candidates": news_items[:40],
     }
 
     models = [
@@ -758,7 +794,17 @@ def _render_live_chart_dark(symbol: str, width: int, height: int, fb: str, fr: s
     return out
 
 
-def _fetch_cover_photo(url: str, width: int, height: int) -> "Image.Image | None":
+def _is_vibrant_color(photo: "Image.Image") -> bool:
+    """Reject grayscale / black-and-white archival photos."""
+    try:
+        hsv = photo.convert("HSV")
+        s_mean = ImageStat.Stat(hsv).mean[1]
+        return s_mean >= 18.0
+    except Exception:
+        return True
+
+
+def _fetch_cover_photo(url: str, width: int, height: int, require_color: bool = False) -> "Image.Image | None":
     if not url or not url.startswith("http"):
         return None
     try:
@@ -768,11 +814,17 @@ def _fetch_cover_photo(url: str, width: int, height: int) -> "Image.Image | None
         photo = Image.open(io.BytesIO(r.content)).convert("RGB")
         if photo.width < 280 or photo.height < 160:
             return None
+        if require_color and not _is_vibrant_color(photo):
+            return None
         scale = max(width / photo.width, height / photo.height)
         photo = photo.resize((int(photo.width * scale), int(photo.height * scale)), Image.LANCZOS)
         left = (photo.width - width) // 2
         top = (photo.height - height) // 2
-        return photo.crop((left, top, left + width, top + height)).convert("RGBA")
+        photo = photo.crop((left, top, left + width, top + height))
+        # Subtle editorial color & contrast punch
+        photo = ImageEnhance.Contrast(photo).enhance(1.12)
+        photo = ImageEnhance.Color(photo).enhance(1.15)
+        return photo.convert("RGBA")
     except Exception:
         return None
 
@@ -814,20 +866,30 @@ def _fetch_wikimedia_photo(query: str, width: int, height: int, pick_idx: int = 
                 candidates.append(u)
         if not candidates:
             return None
-        chosen = candidates[pick_idx % len(candidates)]
-        return _fetch_cover_photo(chosen, width, height)
+        for offset in range(min(4, len(candidates))):
+            chosen = candidates[(pick_idx + offset) % len(candidates)]
+            img = _fetch_cover_photo(chosen, width, height, require_color=True)
+            if img is not None:
+                return img
+        return None
     except Exception:
         return None
 
 
 def _pick_modern_wiki_query(card: dict) -> str:
     txt = f"{card.get('category','')} {card.get('headline_th','')} {card.get('metric_label','')} {card.get('chart_symbol','')}".lower()
+    if any(k in txt for k in ("rocket", "space", "spacex", "จรวด", "ดาวเทียม", "rklb", "asts")):
+        return "rocket launch"
     if any(k in txt for k in ("nvda", "nvidia", "tsm", "amd", "chip", "ชิป", "semiconductor", "intel", "avgo")):
         return "microchip"
     if any(k in txt for k in ("oracle", "orcl", "cloud", "คลาวด์", "data center", "aws", "msft", "googl", "ai")):
         return "data center"
+    if any(k in txt for k in ("amzn", "amazon")):
+        return "Amazon Seattle"
     if any(k in txt for k in ("aapl", "apple", "watch", "iphone")):
         return "Apple Park"
+    if any(k in txt for k in ("china", "จีน", "baba", "alibaba", "shanghai")):
+        return "Shanghai skyline night"
     if any(k in txt for k in ("fed", "fomc", "cpi", "ppi", "yield", "10y", "เฟด", "ดอกเบี้ย")):
         return "Federal Reserve"
     if any(k in txt for k in ("btc", "bitcoin", "eth", "crypto")):
@@ -874,13 +936,18 @@ def render_editorial_card_9x16(
     W, H = 720, 1280
     canvas = Image.new("RGBA", (W, H), (11, 17, 32, 255))
 
-    # 1. Hero photorealistic scene: prefer real news og:image, then curated modern Wikimedia Commons photo
+    # 1. Hero photorealistic scene:
+    #    (a) card.image_url -> (b) fetch og:image directly from card.source_url -> (c) vibrant Wikimedia Commons -> (d) 1M chart
     hero_photo = _fetch_cover_photo(card.get("image_url") or "", W, H)
+    if hero_photo is None and card.get("source_url"):
+        og = fetch_og_image(card.get("source_url") or "")
+        if og:
+            hero_photo = _fetch_cover_photo(og, W, H)
     if hero_photo is None:
         wiki_q = _pick_modern_wiki_query(card)
         hero_photo = _fetch_wikimedia_photo(wiki_q, W, H, pick_idx=slide_idx - 1)
     if hero_photo is None:
-        hero_photo = _fetch_wikimedia_photo("New York Stock Exchange trading floor modern", W, H, pick_idx=slide_idx)
+        hero_photo = _fetch_wikimedia_photo("Wall Street", W, H, pick_idx=slide_idx)
 
     if hero_photo is not None:
         canvas = Image.alpha_composite(canvas, hero_photo)
@@ -893,18 +960,23 @@ def render_editorial_card_9x16(
     draw = ImageDraw.Draw(canvas)
 
     pad = 40
-    # 2. Glowing Crimson BREAKING NEWS Pill (centered top)
-    badge_w, badge_h = 264, 46
+    # 2. Glowing Crimson BREAKING NEWS Pill + FINANCIAL ALERT sub-label (centered top)
+    badge_w, badge_h = 270, 44
     bx0 = (W - badge_w) // 2
-    draw.rounded_rectangle([bx0 - 4, 32, bx0 + badge_w + 4, 32 + badge_h + 6], radius=14, fill=(153, 27, 27, 165))
-    draw.rounded_rectangle([bx0, 34, bx0 + badge_w, 34 + badge_h], radius=12, fill=(210, 30, 30, 255), outline=(252, 165, 165, 200), width=2)
+    draw.rounded_rectangle([bx0 - 5, 28, bx0 + badge_w + 5, 28 + badge_h + 8], radius=14, fill=(153, 27, 27, 175))
+    draw.rounded_rectangle([bx0, 30, bx0 + badge_w, 30 + badge_h], radius=12, fill=(215, 28, 28, 255), outline=(254, 202, 202, 210), width=2)
     f_bn = ImageFont.truetype(fb, 22)
     bn_txt = "BREAKING NEWS"
     bn_w = draw.textlength(bn_txt, font=f_bn)
-    draw.text(((W - bn_w) // 2, 45), bn_txt, font=f_bn, fill=(255, 255, 255))
+    draw.text(((W - bn_w) // 2, 41), bn_txt, font=f_bn, fill=(255, 255, 255))
+
+    f_sub = ImageFont.truetype(fb, 12)
+    sub_txt = f"FINANCIAL ALERT  •  {(card.get('category') or 'US MARKET').strip().upper()[:18]}"
+    sub_w = draw.textlength(sub_txt, font=f_sub)
+    draw.text(((W - sub_w) // 2, 82), sub_txt, font=f_sub, fill=(226, 232, 240, 215))
 
     # 3. Two-Tone Bold Thai Headline (Line 1 White, Line 2-3 Gold)
-    y = 104
+    y = 112
     f_h = ImageFont.truetype(fb, 46)
     headline = (card.get("headline_th") or "อัปเดตข่าวตลาดหุ้นสหรัฐฯ ล่าสุด").strip()
     h_lines = _wrap_text_px(draw, headline, f_h, W - pad * 2)[:3]
@@ -1002,7 +1074,11 @@ def stitch_collage_cards(card_paths: list[Path], output_path: Path) -> Path | No
 
     out_w = margin * 2 + cols * cw + (cols - 1) * gap
     out_h = margin * 2 + rows * ch + (rows - 1) * gap
-    collage = Image.new("RGB", (out_w, out_h), (9, 14, 26))
+    collage = Image.new("RGB", (out_w, out_h), (6, 10, 19))
+    cdraw = ImageDraw.Draw(collage)
+
+    card_mask = Image.new("L", (cw, ch), 0)
+    ImageDraw.Draw(card_mask).rounded_rectangle([0, 0, cw, ch], radius=24, fill=255)
 
     for idx, im in enumerate(imgs):
         r = idx // cols
@@ -1013,7 +1089,8 @@ def stitch_collage_cards(card_paths: list[Path], output_path: Path) -> Path | No
         start_x = (out_w - row_w) // 2
         x = start_x + c * (cw + gap)
         y = margin + r * (ch + gap)
-        collage.paste(im, (x, y))
+        collage.paste(im, (x, y), card_mask)
+        cdraw.rounded_rectangle([x, y, x + cw, y + ch], radius=24, outline=(51, 65, 85), width=2)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     collage.save(output_path, format="PNG", optimize=True)
