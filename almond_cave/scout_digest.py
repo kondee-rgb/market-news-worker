@@ -1683,13 +1683,19 @@ def render_broadcast_collage_html(
         ]
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=45)
         if output_path.exists() and output_path.stat().st_size > 20000:
-            # Downscale smoothly to crisp Telegram-optimal max 2400px width (keeps file < 5MB & ultra-sharp)
+            # Downscale smoothly to crisp Telegram-optimal max 2400px width & save as crisp JPEG (~400-600KB, fast upload)
             if Image is not None:
-                im = Image.open(output_path)
+                im = Image.open(output_path).convert("RGB")
                 if im.width > 2400:
                     ratio = 2400 / im.width
                     im = im.resize((2400, int(im.height * ratio)), Image.LANCZOS)
-                    im.save(output_path, format="PNG", optimize=True)
+                jpg_path = output_path.with_suffix(".jpg")
+                im.save(jpg_path, format="JPEG", quality=92, subsampling=0, optimize=True)
+                try:
+                    output_path.unlink()
+                except Exception:
+                    pass
+                return jpg_path
             return output_path
     except Exception as e:
         print(f"[Digest] Headless Chrome collage fallback to Pillow: {e}")
@@ -1848,14 +1854,21 @@ def send_telegram_album(chat_id: str, photo_paths: list[Path], caption: str = ""
         return False
 
     if len(valid) == 1:
-        with open(valid[0], "rb") as f:
-            r = requests.post(
-                f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto",
-                data={"chat_id": chat_id, "caption": caption[:1000]},
-                files={"photo": f},
-                timeout=45,
-            )
-        return r.ok and r.json().get("ok", False)
+        for attempt in range(2):
+            try:
+                with open(valid[0], "rb") as f:
+                    r = requests.post(
+                        f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto",
+                        data={"chat_id": chat_id, "caption": caption[:1000]},
+                        files={"photo": f},
+                        timeout=60,
+                    )
+                if r.ok and r.json().get("ok", False):
+                    return True
+            except Exception as e:
+                print(f"[Telegram Photo Retry {attempt+1} -> {chat_id}]: {e}")
+                time.sleep(2)
+        return False
 
     media = []
     files = {}
