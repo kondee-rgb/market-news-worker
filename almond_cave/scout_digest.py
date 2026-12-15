@@ -1068,28 +1068,83 @@ def render_editorial_card_9x16(
     return output_path
 
 
+ASSETS_DIR = BASE_DIR / "assets"
+
+def _local_or_url(filename: str, fallback_url: str) -> str:
+    p = ASSETS_DIR / filename
+    return p.as_uri() if p.exists() else fallback_url
+
+
 CURATED_EDITORIAL_PHOTOS: list[tuple[tuple[str, ...], str]] = [
     (("rocket", "space", "spacex", "จรวด", "ดาวเทียม", "rklb", "asts", "kuiper", "relativity"),
-     "https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=1080&h=1920&q=85"),
-    (("china", "จีน", "baba", "alibaba", "shanghai", "asia", "เอเชีย", "kospi", "nikkei", "เซี่ยงไฮ้", "ปักกิ่ง"),
-     "https://images.unsplash.com/photo-1548919973-5cef591cdbc9?auto=format&fit=crop&w=1080&h=1920&q=85"),
-    (("oracle", "orcl", "cloud", "คลาวด์", "data center", "server", "aws", "msft", "googl", "iren", "vrt", "crwv", "nbis"),
-     "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1080&h=1920&q=85"),
-    (("nvda", "nvidia", "tsm", "tsmc", "amd", "chip", "ชิป", "semiconductor", "intel", "avgo", "asml", "crdo", "mu"),
-     "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1080&h=1920&q=85"),
-    (("fed", "fomc", "cpi", "ppi", "yield", "10y", "เฟด", "ดอกเบี้ย", "เงินเฟ้อ", "เศรษฐกิจ", "macro"),
-     "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1080&h=1920&q=85"),
+     "https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=1080&h=1920&q=90"),
+    (("oil", "wti", "brent", "cl=f", "น้ำมัน", "พลังงาน", "opec", "iea"),
+     "LOCAL:bg_oil_tanker.jpg|https://plus.unsplash.com/premium_photo-1664298003939-e93f37196118?auto=format&fit=crop&w=1080&h=1920&q=90"),
+    (("gold", "gc=f", "ทอง", "ทองคำ", "bullion"),
+     "LOCAL:bg_gold_bars.jpg|https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1080&h=1920&q=90"),
     (("btc", "bitcoin", "eth", "crypto", "คริปโต", "บิตคอยน์"),
-     "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1080&h=1920&q=85"),
-    (("oil", "wti", "cl=f", "energy", "น้ำมัน", "พลังงาน", "gev", "vst"),
-     "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1080&h=1920&q=85"),
+     "https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1080&h=1920&q=90"),
+    (("nvda", "nvidia", "tsm", "tsmc", "amd", "chip", "ชิป", "semiconductor", "intel", "avgo", "asml", "crdo", "mu"),
+     "LOCAL:bg_ai_chip.jpg|https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1080&h=1920&q=90"),
+    (("oracle", "orcl", "cloud", "คลาวด์", "data center", "server", "aws", "msft", "googl", "iren", "vrt", "crwv", "nbis"),
+     "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1080&h=1920&q=90"),
+    (("china", "จีน", "baba", "alibaba", "shanghai", "asia", "เอเชีย", "kospi", "nikkei", "เซี่ยงไฮ้", "ปักกิ่ง"),
+     "https://images.unsplash.com/photo-1548919973-5cef591cdbc9?auto=format&fit=crop&w=1080&h=1920&q=90"),
+    (("trade", "tariff", "india", "อินเดีย", "การค้า", "ส่งออก", "shipping", "port"),
+     "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1080&h=1920&q=90"),
+    (("fed", "fomc", "cpi", "ppi", "yield", "10y", "เฟด", "ดอกเบี้ย", "เงินเฟ้อ", "เศรษฐกิจ", "macro"),
+     "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1080&h=1920&q=90"),
     (("trading", "s&p", "nasdaq", "dow", "หุ้น", "ตลาด", "wall street"),
-     "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1080&h=1920&q=85"),
+     "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1080&h=1920&q=90"),
     (("aapl", "apple", "meta", "nflx", "amzn", "amazon", "building", "corporate", "bank", "sofi", "deal", "hq"),
-     "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1080&h=1920&q=85"),
+     "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1080&h=1920&q=90"),
     (("chart", "finance", "index", "market"),
-     "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1080&h=1920&q=85"),
+     "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1080&h=1920&q=90"),
 ]
+
+
+def _resolve_asset_spec(spec: str) -> str:
+    if spec.startswith("LOCAL:") and "|" in spec:
+        fname, fallback = spec[6:].split("|", 1)
+        return _local_or_url(fname, fallback)
+    return spec
+
+
+def _build_crisp_candlestick_svg() -> str:
+    """Vector-crisp dark financial candlestick chart SVG for BTC/Gold split-screen cards (zero pixelation)."""
+    candles = [
+        (36, 480, 560, 450, 590, "#ef4444"), (74, 540, 610, 510, 645, "#ef4444"),
+        (112, 590, 520, 495, 620, "#22c55e"), (150, 520, 640, 500, 680, "#ef4444"),
+        (188, 635, 720, 610, 760, "#ef4444"), (226, 710, 660, 630, 740, "#22c55e"),
+        (264, 670, 790, 645, 835, "#ef4444"), (302, 785, 890, 760, 930, "#ef4444"),
+        (340, 880, 825, 800, 910, "#22c55e"), (378, 835, 980, 810, 1030, "#ef4444"),
+        (416, 970, 1085, 945, 1140, "#ef4444"), (454, 1075, 1190, 1040, 1245, "#ef4444"),
+        (492, 1180, 1265, 1150, 1315, "#ef4444"),
+    ]
+    bars = []
+    for x, o, c, hi, lo, col in candles:
+        top = min(o, c)
+        h = max(18, abs(c - o))
+        bars.append(f'<line x1="{x}" y1="{hi}" x2="{x}" y2="{lo}" stroke="{col}" stroke-width="3.5" opacity="0.9"/>')
+        bars.append(f'<rect x="{x-11}" y="{top}" width="22" height="{h}" rx="3" fill="{col}" opacity="0.92"/>')
+        vh = 60 + (x % 95)
+        bars.append(f'<rect x="{x-9}" y="{1490-vh}" width="18" height="{vh}" rx="2" fill="{col}" opacity="0.32"/>')
+    grid = "".join(f'<line x1="0" y1="{y}" x2="540" y2="{y}" stroke="rgba(148,163,184,0.12)" stroke-width="1.5"/>' for y in range(360, 1520, 110))
+    vgrid = "".join(f'<line x1="{x}" y1="300" x2="{x}" y2="1520" stroke="rgba(148,163,184,0.08)" stroke-width="1.5"/>' for x in range(60, 540, 90))
+    return f"""<svg class="bg-half-svg" viewBox="0 0 540 1920" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bgc" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#07111f"/>
+          <stop offset="60%" stop-color="#130b16"/>
+          <stop offset="100%" stop-color="#2a0a12"/>
+        </linearGradient>
+      </defs>
+      <rect width="540" height="1920" fill="url(#bgc)"/>
+      {grid}{vgrid}
+      <path d="M 10 470 Q 170 530 300 760 T 530 1190" fill="none" stroke="#f87171" stroke-width="4" opacity="0.78"/>
+      <path d="M 10 530 Q 190 610 330 850 T 530 1280" fill="none" stroke="#fbbf24" stroke-width="3" opacity="0.55"/>
+      {"".join(bars)}
+    </svg>"""
 
 
 def _find_headless_chrome() -> str | None:
@@ -1166,7 +1221,7 @@ def render_broadcast_collage_html(
     now_bkk: datetime,
     output_path: Path,
 ) -> Path | None:
-    """Render ultra-sharp 10/10 Broadcast BREAKING NEWS Collage via HTML5/CSS3 + Headless Chrome."""
+    """Render Full HD (1080x1920/card) Broadcast BREAKING NEWS Collage matching Gemini HD reference cards."""
     chrome_bin = _find_headless_chrome()
     if not chrome_bin or not cards:
         return None
@@ -1180,35 +1235,32 @@ def render_broadcast_collage_html(
     else:
         cols, rows = 3, 2
 
-    card_w, card_h = 720, 1280
-    gap, pad = 26, 30
+    # True Full HD 1080x1920 per card for razor-sharp fonts, borders, and 4K photography
+    card_w, card_h = 1080, 1920
+    gap, pad = 32, 36
     total_w = pad * 2 + cols * card_w + (cols - 1) * gap
     total_h = pad * 2 + rows * card_h + (rows - 1) * gap
 
-    # Build cross-asset live strip
-    assets = (market_snap or {}).get("assets") or {}
-    strip_items = []
-    for lbl, key, is_y in [("S&P 500", "S&P 500", False), ("BTC", "Bitcoin (BTC)", False), ("US 10Y", "US 10Y Yield", True)]:
-        it = assets.get(key) or {}
-        y_val = it.get("price_pct") if it.get("price_pct") is not None else it.get("price")
-        if is_y and y_val is not None:
-            strip_items.append(f'<span class="m-lbl">{lbl}</span> <span class="m-amber">{y_val:.2f}%</span>')
-        elif it.get("change_pct") is not None:
-            chg = it["change_pct"]
-            cls = "m-up" if chg >= 0 else "m-dn"
-            if lbl == "BTC" and it.get("price") is not None:
-                strip_items.append(f'<span class="m-lbl">{lbl}</span> <span class="{cls}">${it["price"]:,.0f} ({chg:+.2f}%)</span>')
-            else:
-                strip_items.append(f'<span class="m-lbl">{lbl}</span> <span class="{cls}">{chg:+.2f}%</span>')
-    strip_html = ' <span class="m-sep">|</span> '.join(strip_items)
-
-    date_str = f"{format_thai_date(now_bkk)} | {now_bkk.strftime('%H:%M น.')}"
+    date_str = f"{format_thai_date(now_bkk)}  |  {now_bkk.strftime('%H:%M น.')}"
     used_urls: set[str] = set()
     card_blocks = []
 
     for idx, c in enumerate(cards):
-        bg_url = _pick_curated_photo_url(c, used_urls)
-        cat = html_lib.escape((c.get("category") or "US MARKET").strip().upper()[:20])
+        full_card_txt = f"{c.get('category','')} {c.get('headline_th','')} {c.get('headline_line1','')} {c.get('headline_line2','')} {c.get('metric_label','')} {c.get('metric_compare','')}".lower()
+        is_dual_btc_gold = (any(k in full_card_txt for k in ("btc", "bitcoin", "คริปโต")) and any(k in full_card_txt for k in ("gold", "ทอง")))
+
+        if is_dual_btc_gold:
+            gold_src = _local_or_url("bg_gold_bars.jpg", "https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=640&h=1920&q=90")
+            bg_html = f"""
+            <div class="bg-split">
+              <img class="bg-half" src="{gold_src}" alt="" />
+              {_build_crisp_candlestick_svg()}
+            </div>"""
+        else:
+            bg_url = _resolve_asset_spec(_pick_curated_photo_url(c, used_urls))
+            bg_html = f'<img class="bg-img" src="{bg_url}" alt="" />'
+
+        cat = html_lib.escape((c.get("category") or "FINANCIAL REPORT").strip().upper()[:22])
         if c.get("headline_line1") and c.get("headline_line2"):
             h_line1, h_line2 = str(c["headline_line1"]).strip(), str(c["headline_line2"]).strip()
         else:
@@ -1219,45 +1271,97 @@ def render_broadcast_collage_html(
         metric_label = (c.get("metric_label") or "").strip()
         metric_big = (c.get("metric_big") or "").strip()
         metric_badge = (c.get("metric_badge") or "").strip()
-        metric_comp = html_lib.escape((c.get("metric_compare") or "").strip()[:56])
-        why = html_lib.escape((c.get("why_matters") or "").strip()[:95])
+        metric_comp = html_lib.escape((c.get("metric_compare") or "").strip()[:64])
+        why = html_lib.escape((c.get("why_matters") or "").strip()[:96])
         src = html_lib.escape((c.get("source") or "Reuters / CNBC").strip()[:36])
 
         is_neg = "-" in metric_badge or any(w in metric_badge.lower() for w in ("miss", "weak", "down", "drop", "cut", "fall", "low"))
-        kpi_cls = "kpi-neg" if is_neg else "kpi-pos"
         arrow = "▼" if is_neg else "▲"
         main_kpi = f"{metric_label} {metric_big}".strip() if metric_label and metric_label not in metric_big else (metric_big or metric_label or "MARKET")
-        main_kpi_esc = html_lib.escape(main_kpi[:26])
-        badge_esc = html_lib.escape(f"{metric_badge} {arrow}".strip()) if metric_badge else ""
+        main_kpi_esc = html_lib.escape(main_kpi[:30])
+        badge_esc = html_lib.escape(metric_badge)
+
+        # Alternate authentic broadcast card layouts matching the 3 HD references:
+        # - Negative/Alert stock card (idx == 0 or strong negative): Ref 1 Split-Header Crimson/Dark Glass Box + White/Gold Headline + Skewed Ribbon
+        # - Dual/Crypto/Macro card: Ref 2 Gold-Bordered Glass Box + Giant White/Red KPI + Skewed Ribbon
+        # - Commodity/Report card: Ref 3 Gold-Bordered Glass Box + Giant Gold KPI + LIVE | FINANCIAL REPORT Badge
+        h1_sz = 94 if len(h_line1) <= 15 else (78 if len(h_line1) <= 22 else 68)
+        h2_sz = 90 if len(h_line2) <= 16 else (78 if len(h_line2) <= 22 else 68)
+        why_sz = 31 if len(why) <= 58 else (28 if len(why) <= 72 else 25)
+
+        if idx == 0 and is_neg:
+            badge_html = """
+            <div class="bn-skew-wrap">
+              <div class="bn-slash-l"></div>
+              <div class="bn-skew-frame"><div class="bn-skew-inner"><span>BREAKING NEWS</span></div></div>
+              <div class="bn-slash-r"></div>
+            </div>"""
+            h2_cls = "h-gold"
+            raw_comp = metric_comp or "แรงขายกดดันกลุ่มเทคโนโลยีและซัพพลายเชน"
+            if "•" in raw_comp:
+                c1, c2 = raw_comp.split("•", 1)
+                split_body_html = f'{c1.strip()} <span class="sub-sep">•</span> <span class="sub-gold">{c2.strip()}</span>'
+            elif "|" in raw_comp:
+                c1, c2 = raw_comp.split("|", 1)
+                split_body_html = f'{c1.strip()} <span class="sub-sep">|</span> <span class="sub-gold">{c2.strip()}</span>'
+            else:
+                split_body_html = raw_comp
+            kpi_html = f"""
+            <div class="kpi-split">
+              <div class="kpi-split-hdr">{main_kpi_esc}  |  {badge_esc} {arrow}</div>
+              <div class="kpi-split-body">{split_body_html}</div>
+            </div>"""
+        elif is_neg:
+            badge_html = """
+            <div class="bn-skew-wrap">
+              <div class="bn-slash-l"></div>
+              <div class="bn-skew-frame"><div class="bn-skew-inner"><span>BREAKING NEWS</span></div></div>
+              <div class="bn-slash-r"></div>
+            </div>"""
+            h2_cls = "h-white"
+            # Highlight first segment in luminous gold if split by |
+            if "|" in metric_comp:
+                p1, p2 = metric_comp.split("|", 1)
+                sub_html = f'<span class="sub-gold">{p1.strip()}</span> <span class="sub-sep">|</span> {p2.strip()}'
+            else:
+                sub_html = metric_comp
+            kpi_html = f"""
+            <div class="kpi-gold-box">
+              <div class="kpi-gold-hero"><span class="hero-white">{main_kpi_esc}</span> <span class="hero-red">({badge_esc}) {arrow}</span></div>
+              {f'<div class="kpi-gold-sub">{sub_html}</div>' if sub_html else ''}
+            </div>"""
+        else:
+            badge_html = f"""
+            <div class="bn-live-wrap">
+              <div class="bn-live-red">BREAKING NEWS</div>
+              <div class="bn-live-sub">LIVE  |  {cat}</div>
+            </div>"""
+            h2_cls = "h-white"
+            # Keep main KPI strictly single-line (no orphan wrap)
+            show_badge = badge_esc and len(main_kpi) <= 16
+            kpi_html = f"""
+            <div class="kpi-gold-box">
+              <div class="kpi-gold-hero"><span class="hero-amber">{main_kpi_esc}</span>{f' <span class="hero-green">({badge_esc}) {arrow}</span>' if show_badge else ''}</div>
+              {f'<div class="kpi-gold-sub">{metric_comp}</div>' if metric_comp else ''}
+            </div>"""
 
         card_blocks.append(f"""
         <div class="card">
-          <img class="bg-img" src="{bg_url}" alt="" />
+          {bg_html}
           <div class="scrim"></div>
           <div class="top-block">
-            <div class="bn-wrap">
-              <div class="bn-pill">BREAKING NEWS</div>
-              <div class="bn-sub">FINANCIAL ALERT • {cat}</div>
-            </div>
+            {badge_html}
             <div class="headline">
-              <div class="h-white">{h1_esc}</div>
-              {f'<div class="h-gold">{h2_esc}</div>' if h2_esc else ''}
+              <div class="h-white" style="font-size:{h1_sz}px">{h1_esc}</div>
+              {f'<div class="{h2_cls}" style="font-size:{h2_sz}px">{h2_esc}</div>' if h2_esc else ''}
             </div>
           </div>
           <div class="bottom-block">
-            <div class="kpi-box {kpi_cls}">
-              <div class="kpi-top">
-                <div class="kpi-main">{main_kpi_esc}</div>
-                {f'<div class="kpi-badge">{badge_esc}</div>' if badge_esc else ''}
-              </div>
-              {f'<div class="kpi-comp">{metric_comp}</div>' if metric_comp else ''}
-              <div class="kpi-strip">{strip_html}</div>
-            </div>
-            {f'<div class="why-text">{why}</div>' if why else ''}
-            <div class="footer">
-              <span>{date_str}</span>
-              <span>ที่มา: {src}</span>
-            </div>
+            {kpi_html}
+            {f'<div class="why-text" style="font-size:{why_sz}px">{why}</div>' if why else ''}
+          </div>
+          <div class="footer-bar">
+            {date_str}  •  ที่มา: {src}
           </div>
         </div>
         """)
@@ -1268,13 +1372,13 @@ def render_broadcast_collage_html(
 <meta charset="utf-8" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   html, body {{
     width: {total_w}px;
     height: {total_h}px;
-    background: #060913;
+    background: #050811;
     font-family: 'Prompt', 'Inter', sans-serif;
     overflow: hidden;
     -webkit-font-smoothing: antialiased;
@@ -1293,11 +1397,11 @@ def render_broadcast_collage_html(
     position: relative;
     width: {card_w}px;
     height: {card_h}px;
-    border-radius: 28px;
+    border-radius: 34px;
     overflow: hidden;
-    background: #0b1120;
-    border: 2px solid rgba(148, 163, 184, 0.25);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    background: #070b14;
+    border: 2px solid rgba(148, 163, 184, 0.28);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1308,8 +1412,27 @@ def render_broadcast_collage_html(
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: contrast(1.12) saturate(1.18) brightness(0.92);
+    filter: contrast(1.14) saturate(1.22) brightness(0.94);
     z-index: 0;
+  }}
+  .bg-split {{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }}
+  .bg-half {{
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.14) saturate(1.22) brightness(0.94);
+  }}
+  .bg-half-svg {{
+    width: 50%;
+    height: 100%;
+    display: block;
   }}
   .scrim {{
     position: absolute;
@@ -1317,151 +1440,192 @@ def render_broadcast_collage_html(
     z-index: 1;
     background: linear-gradient(
       180deg,
-      rgba(6, 9, 16, 0.96) 0%,
-      rgba(6, 9, 16, 0.84) 26%,
-      rgba(6, 9, 16, 0.16) 46%,
-      rgba(6, 9, 16, 0.12) 58%,
-      rgba(6, 9, 16, 0.92) 82%,
-      rgba(6, 9, 16, 0.98) 100%
+      rgba(5, 8, 16, 0.90) 0%,
+      rgba(5, 8, 16, 0.62) 24%,
+      rgba(5, 8, 16, 0.05) 45%,
+      rgba(5, 8, 16, 0.06) 60%,
+      rgba(5, 8, 16, 0.72) 76%,
+      rgba(5, 8, 16, 0.96) 100%
     );
   }}
   .top-block {{
     position: relative;
     z-index: 2;
-    padding: 40px 38px 0 38px;
+    padding: 88px 46px 0 46px;
     text-align: center;
   }}
-  .bn-wrap {{
+  /* Ref 1 & 2: Skewed Broadcast Ribbon with upright bold letters */
+  .bn-skew-wrap {{
     display: inline-flex;
-    flex-direction: column;
     align-items: center;
-    margin-bottom: 24px;
+    gap: 16px;
+    margin-bottom: 44px;
   }}
-  .bn-pill {{
+  .bn-slash-l, .bn-slash-r {{
+    width: 22px;
+    height: 76px;
+    background: linear-gradient(180deg, rgba(239,68,68,0.92), rgba(153,27,27,0.3));
+    transform: skewX(-14deg);
+    border-radius: 3px;
+  }}
+  .bn-skew-frame {{
+    padding: 7px;
+    border: 3px solid rgba(252, 165, 165, 0.85);
+    transform: skewX(-14deg);
+    box-shadow: 0 0 54px rgba(220, 38, 38, 0.88), 0 12px 30px rgba(0, 0, 0, 0.7);
+    background: rgba(153, 27, 27, 0.4);
+  }}
+  .bn-skew-inner {{
     background: linear-gradient(135deg, #e11d48 0%, #b91c1c 100%);
     color: #ffffff;
     font-family: 'Inter', 'Prompt', sans-serif;
+    font-weight: 900;
+    font-size: 50px;
+    letter-spacing: 3.5px;
+    padding: 16px 58px;
+  }}
+  .bn-skew-inner span {{
+    display: inline-block;
+    transform: skewX(14deg);
+  }}
+  /* Ref 3: Crimson Pill + Crisp White LIVE | FINANCIAL REPORT */
+  .bn-live-wrap {{
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 42px;
+  }}
+  .bn-live-red {{
+    background: linear-gradient(135deg, #e11d48 0%, #991b1b 100%);
+    color: #ffffff;
+    font-family: 'Inter', 'Prompt', sans-serif;
+    font-weight: 900;
+    font-size: 48px;
+    letter-spacing: 3px;
+    padding: 16px 56px;
+    border-radius: 18px;
+    border: 2.5px solid rgba(254, 202, 202, 0.65);
+    box-shadow: 0 0 48px rgba(220, 38, 38, 0.82), 0 12px 28px rgba(0,0,0,0.65);
+  }}
+  .bn-live-sub {{
+    margin-top: -12px;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: 'Inter', 'Prompt', sans-serif;
     font-weight: 800;
     font-size: 24px;
-    letter-spacing: 2.2px;
-    padding: 9px 30px;
-    border-radius: 10px;
-    border: 1.5px solid rgba(254, 202, 202, 0.6);
-    box-shadow: 0 0 32px rgba(229, 30, 50, 0.78), 0 6px 18px rgba(0, 0, 0, 0.6);
+    letter-spacing: 2px;
+    padding: 7px 32px;
+    border-radius: 9px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
   }}
-  .bn-sub {{
-    margin-top: 8px;
-    font-family: 'Inter', 'Prompt', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2.5px;
-    color: rgba(248, 250, 252, 0.82);
-    text-shadow: 0 2px 6px rgba(0,0,0,0.85);
-  }}
+  /* Massive Broadcast Headline (Ref 1-3 scale) */
   .headline {{
-    line-height: 1.24;
-    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.92), 0 2px 4px rgba(0, 0, 0, 0.95);
+    line-height: 1.15;
+    text-shadow: 0 8px 34px rgba(0, 0, 0, 0.98), 0 3px 10px rgba(0, 0, 0, 1);
   }}
   .h-white {{
-    font-size: 46px;
+    font-size: 92px;
     font-weight: 800;
     color: #ffffff;
   }}
   .h-gold {{
-    font-size: 44px;
+    font-size: 90px;
     font-weight: 800;
-    color: #fbbf24;
-    margin-top: 4px;
+    color: #facc15;
+    margin-top: 8px;
   }}
   .bottom-block {{
     position: relative;
     z-index: 2;
-    padding: 0 34px 32px 34px;
+    padding: 0 44px 34px 44px;
+    margin-top: auto;
   }}
-  .kpi-box {{
-    background: rgba(10, 15, 28, 0.72);
+  /* Ref 1: Split-Header Crimson/Dark Glass Alert Box */
+  .kpi-split {{
+    border-radius: 28px;
+    overflow: hidden;
+    border: 3.5px solid rgba(239, 68, 68, 0.92);
+    box-shadow: 0 0 44px rgba(220, 38, 38, 0.48), 0 22px 54px rgba(0, 0, 0, 0.78);
+    background: rgba(9, 13, 22, 0.86);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+  }}
+  .kpi-split-hdr {{
+    background: linear-gradient(90deg, #991b1b 0%, #dc2626 50%, #b91c1c 100%);
+    color: #ffffff;
+    font-family: 'Prompt', 'Inter', sans-serif;
+    font-size: 54px;
+    font-weight: 800;
+    text-align: center;
+    padding: 28px 28px;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.5);
+    white-space: nowrap;
+  }}
+  .kpi-split-body {{
+    color: #ffffff;
+    font-size: 44px;
+    font-weight: 700;
+    text-align: center;
+    padding: 30px 30px;
+    line-height: 1.32;
+  }}
+  /* Ref 2 & 3: Metallic Gold-Bordered Luminous Glass Box */
+  .kpi-gold-box {{
+    border-radius: 30px;
+    padding: 36px 34px;
+    background: rgba(10, 16, 28, 0.84);
     backdrop-filter: blur(20px) saturate(150%);
     -webkit-backdrop-filter: blur(20px) saturate(150%);
-    border-radius: 22px;
-    padding: 24px 26px 20px 26px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 38px rgba(0, 0, 0, 0.65);
-  }}
-  .kpi-neg {{
-    border: 2px solid rgba(239, 68, 68, 0.78);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 26px rgba(239, 68, 68, 0.30), 0 14px 38px rgba(0, 0, 0, 0.65);
-  }}
-  .kpi-pos {{
-    border: 2px solid rgba(34, 197, 94, 0.78);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 26px rgba(34, 197, 94, 0.28), 0 14px 38px rgba(0, 0, 0, 0.65);
-  }}
-  .kpi-top {{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-  }}
-  .kpi-main {{
-    font-family: 'Inter', 'Prompt', sans-serif;
-    font-size: 36px;
-    font-weight: 800;
-    color: #ffffff;
-    letter-spacing: -0.4px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }}
-  .kpi-badge {{
-    font-family: 'Inter', 'Prompt', sans-serif;
-    font-size: 24px;
-    font-weight: 800;
-    color: #ffffff;
-    padding: 7px 16px;
-    border-radius: 12px;
-    white-space: nowrap;
-  }}
-  .kpi-neg .kpi-badge {{ background: linear-gradient(135deg, #ef4444, #b91c1c); }}
-  .kpi-pos .kpi-badge {{ background: linear-gradient(135deg, #22c55e, #15803d); }}
-  .kpi-comp {{
-    margin-top: 10px;
-    font-size: 21px;
-    font-weight: 500;
-    color: #cbd5e1;
-  }}
-  .kpi-strip {{
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(148, 163, 184, 0.24);
-    font-family: 'Inter', 'Prompt', sans-serif;
-    font-size: 18px;
-    font-weight: 700;
-    color: #94a3b8;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }}
-  .m-lbl {{ color: #94a3b8; }}
-  .m-up {{ color: #4ade80; }}
-  .m-dn {{ color: #f87171; }}
-  .m-amber {{ color: #fbbf24; }}
-  .m-sep {{ color: rgba(148, 163, 184, 0.4); margin: 0 6px; }}
-  .why-text {{
-    margin-top: 20px;
+    border: 3.5px solid rgba(251, 191, 36, 0.92);
+    box-shadow: inset 0 2px 0 rgba(255, 245, 200, 0.55), 0 0 42px rgba(251, 191, 36, 0.38), 0 22px 54px rgba(0, 0, 0, 0.8);
     text-align: center;
-    font-size: 23px;
-    font-weight: 500;
-    line-height: 1.45;
-    color: #f1f5f9;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
   }}
-  .footer {{
-    margin-top: 20px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(148, 163, 184, 0.25);
-    display: flex;
-    justify-content: space-between;
-    font-size: 17px;
-    font-weight: 500;
-    color: #cbd5e1;
+  .kpi-gold-hero {{
+    font-family: 'Inter', 'Prompt', sans-serif;
+    font-size: 70px;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.6px;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.8);
+    white-space: nowrap;
+  }}
+  .hero-white {{ color: #ffffff; }}
+  .hero-amber {{ color: #fbbf24; }}
+  .hero-red {{ color: #f87171; }}
+  .hero-green {{ color: #4ade80; }}
+  .kpi-gold-sub {{
+    margin-top: 18px;
+    font-size: 39px;
+    font-weight: 700;
+    color: #f8fafc;
+    line-height: 1.32;
+  }}
+  .sub-gold {{ color: #fbbf24; }}
+  .sub-sep {{ color: rgba(255,255,255,0.45); margin: 0 8px; }}
+  .why-text {{
+    margin-top: 32px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.32;
+    color: #ffffff;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.98), 0 2px 5px rgba(0,0,0,1);
+    padding: 0 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }}
+  .footer-bar {{
+    position: relative;
+    z-index: 2;
+    background: rgba(5, 8, 15, 0.94);
+    border-top: 1.5px solid rgba(148, 163, 184, 0.28);
+    padding: 26px 36px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.88);
   }}
 </style>
 </head>
@@ -1491,7 +1655,14 @@ def render_broadcast_collage_html(
             html_path.as_uri(),
         ]
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=45)
-        if output_path.exists() and output_path.stat().st_size > 15000:
+        if output_path.exists() and output_path.stat().st_size > 20000:
+            # Downscale smoothly to crisp Telegram-optimal max 2400px width (keeps file < 5MB & ultra-sharp)
+            if Image is not None:
+                im = Image.open(output_path)
+                if im.width > 2400:
+                    ratio = 2400 / im.width
+                    im = im.resize((2400, int(im.height * ratio)), Image.LANCZOS)
+                    im.save(output_path, format="PNG", optimize=True)
             return output_path
     except Exception as e:
         print(f"[Digest] Headless Chrome collage fallback to Pillow: {e}")
