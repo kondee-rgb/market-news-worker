@@ -14,6 +14,9 @@ import os
 import re
 import io
 import sys
+import shutil
+import subprocess
+import tempfile
 import html as html_lib
 import json
 import time
@@ -464,7 +467,9 @@ SYSTEM_PROMPT = """คุณคือบรรณาธิการข่าว�
 [
   {
     "category": "AI & CHIPS",
-    "headline_th": "พาดหัวไทยสั้นคมแบบนักข่าว ไม่เกิน 48 ตัวอักษร",
+    "headline_th": "พาดหัวไทยสั้นคมแบบนักข่าว ไม่เกิน 46 ตัวอักษร",
+    "headline_line1": "บรรทัดที่ 1 (สีขาว) จบวลีสมบูรณ์ ไม่ตัดตัวเลขออกจากหน่วย",
+    "headline_line2": "บรรทัดที่ 2 (สีทอง) ต่อความหมายคมชัด ไม่ทิ้งคำโดด",
     "metric_label": "ชื่อตัวเลข เช่น NVDA หรือ US 10Y หรือ WTI",
     "metric_big": "$138.81",
     "metric_badge": "-7.35%",
@@ -1051,6 +1056,440 @@ def render_editorial_card_9x16(
     return output_path
 
 
+CURATED_EDITORIAL_PHOTOS: list[tuple[tuple[str, ...], str]] = [
+    (("rocket", "space", "spacex", "จรวด", "ดาวเทียม", "rklb", "asts", "kuiper", "relativity"),
+     "https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=1080&h=1920&q=85"),
+    (("china", "จีน", "baba", "alibaba", "shanghai", "asia", "เอเชีย", "kospi", "nikkei", "เซี่ยงไฮ้", "ปักกิ่ง"),
+     "https://images.unsplash.com/photo-1548919973-5cef591cdbc9?auto=format&fit=crop&w=1080&h=1920&q=85"),
+    (("oracle", "orcl", "cloud", "คลาวด์", "data center", "server", "aws", "msft", "googl", "iren", "vrt", "crwv", "nbis"),
+     "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1080&h=1920&q=85"),
+    (("nvda", "nvidia", "tsm", "tsmc", "amd", "chip", "ชิป", "semiconductor", "intel", "avgo", "asml", "crdo", "mu"),
+     "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1080&h=1920&q=85"),
+    (("fed", "fomc", "cpi", "ppi", "yield", "10y", "เฟด", "ดอกเบี้ย", "เงินเฟ้อ", "เศรษฐกิจ", "macro"),
+     "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1080&h=1920&q=85"),
+    (("btc", "bitcoin", "eth", "crypto", "คริปโต", "บิตคอยน์"),
+     "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1080&h=1920&q=85"),
+    (("oil", "wti", "cl=f", "energy", "น้ำมัน", "พลังงาน", "gev", "vst"),
+     "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1080&h=1920&q=85"),
+    (("trading", "s&p", "nasdaq", "dow", "หุ้น", "ตลาด", "wall street"),
+     "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1080&h=1920&q=85"),
+    (("aapl", "apple", "meta", "nflx", "amzn", "amazon", "building", "corporate", "bank", "sofi", "deal", "hq"),
+     "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1080&h=1920&q=85"),
+    (("chart", "finance", "index", "market"),
+     "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1080&h=1920&q=85"),
+]
+
+
+def _find_headless_chrome() -> str | None:
+    candidates = [
+        shutil.which("google-chrome"),
+        shutil.which("google-chrome-stable"),
+        shutil.which("chromium"),
+        shutil.which("chromium-browser"),
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    ]
+    for c in candidates:
+        if c and os.path.exists(c):
+            return c
+    return None
+
+
+def _kw_matches(k: str, txt: str) -> bool:
+    if re.fullmatch(r"[a-z0-9&\-\s=]+", k):
+        return bool(re.search(rf"(?<![a-z0-9]){re.escape(k)}(?![a-z0-9])", txt))
+    return k in txt
+
+
+def _pick_curated_photo_url(card: dict, used_urls: set[str]) -> str:
+    primary_txt = f"{card.get('category','')} {card.get('metric_label','')} {card.get('chart_symbol','')}".lower()
+    full_txt = f"{primary_txt} {card.get('headline_th','')} {card.get('headline_line1','')} {card.get('headline_line2','')} {card.get('scene_prompt','')}".lower()
+    # Pass 1: Match card's primary category / ticker subject first (prevents headline side-words from stealing photo)
+    for keys, url in CURATED_EDITORIAL_PHOTOS:
+        if url not in used_urls and any(_kw_matches(k, primary_txt) for k in keys):
+            used_urls.add(url)
+            return url
+    # Pass 2: Match full headline + scene_prompt
+    for keys, url in CURATED_EDITORIAL_PHOTOS:
+        if url not in used_urls and any(_kw_matches(k, full_txt) for k in keys):
+            used_urls.add(url)
+            return url
+    for _, url in CURATED_EDITORIAL_PHOTOS:
+        if url not in used_urls:
+            used_urls.add(url)
+            return url
+    return CURATED_EDITORIAL_PHOTOS[-1][1]
+
+
+def _split_two_tone_headline(headline: str) -> tuple[str, str]:
+    """Split Thai headline into 2 semantic lines without separating numbers from their Thai unit."""
+    h = headline.strip()
+    if len(h) <= 18:
+        return h, ""
+    mid = len(h) // 2
+    best_idx = -1
+    best_dist = 999
+    for i, ch in enumerate(h):
+        if ch in (" ", "-", "–", "—", "|"):
+            if 10 <= i <= len(h) - 6:
+                left_tail = h[:i].rstrip()
+                right_head = h[i + 1:].lstrip()
+                # Never split a trailing number from its unit/classifier (e.g. "28 / เที่ยวบิน") or "โต / 80%"
+                if re.search(r"\d$", left_tail) or re.match(r"^\d", right_head):
+                    continue
+                d = abs(i - mid)
+                if d < best_dist:
+                    best_dist = d
+                    best_idx = i
+    if best_idx != -1:
+        return h[:best_idx].strip(), h[best_idx + 1:].strip()
+    return h[:mid].strip(), h[mid:].strip()
+
+
+def render_broadcast_collage_html(
+    cards: list[dict],
+    market_snap: dict,
+    now_bkk: datetime,
+    output_path: Path,
+) -> Path | None:
+    """Render ultra-sharp 10/10 Broadcast BREAKING NEWS Collage via HTML5/CSS3 + Headless Chrome."""
+    chrome_bin = _find_headless_chrome()
+    if not chrome_bin or not cards:
+        return None
+
+    cards = cards[:6]
+    n = len(cards)
+    if n <= 3:
+        cols, rows = n, 1
+    elif n == 4:
+        cols, rows = 2, 2
+    else:
+        cols, rows = 3, 2
+
+    card_w, card_h = 720, 1280
+    gap, pad = 26, 30
+    total_w = pad * 2 + cols * card_w + (cols - 1) * gap
+    total_h = pad * 2 + rows * card_h + (rows - 1) * gap
+
+    # Build cross-asset live strip
+    assets = (market_snap or {}).get("assets") or {}
+    strip_items = []
+    for lbl, key, is_y in [("S&P 500", "S&P 500", False), ("BTC", "Bitcoin (BTC)", False), ("US 10Y", "US 10Y Yield", True)]:
+        it = assets.get(key) or {}
+        if is_y and it.get("price") is not None:
+            strip_items.append(f'<span class="m-lbl">{lbl}</span> <span class="m-amber">{it["price"]:.2f}%</span>')
+        elif it.get("change_pct") is not None:
+            chg = it["change_pct"]
+            cls = "m-up" if chg >= 0 else "m-dn"
+            if lbl == "BTC" and it.get("price") is not None:
+                strip_items.append(f'<span class="m-lbl">{lbl}</span> <span class="{cls}">${it["price"]:,.0f} ({chg:+.2f}%)</span>')
+            else:
+                strip_items.append(f'<span class="m-lbl">{lbl}</span> <span class="{cls}">{chg:+.2f}%</span>')
+    strip_html = ' <span class="m-sep">|</span> '.join(strip_items)
+
+    date_str = f"{format_thai_date(now_bkk)} | {now_bkk.strftime('%H:%M น.')}"
+    used_urls: set[str] = set()
+    card_blocks = []
+
+    for idx, c in enumerate(cards):
+        bg_url = _pick_curated_photo_url(c, used_urls)
+        cat = html_lib.escape((c.get("category") or "US MARKET").strip().upper()[:20])
+        if c.get("headline_line1") and c.get("headline_line2"):
+            h_line1, h_line2 = str(c["headline_line1"]).strip(), str(c["headline_line2"]).strip()
+        else:
+            h_line1, h_line2 = _split_two_tone_headline(c.get("headline_th") or "อัปเดตตลาดหุ้นสหรัฐฯ")
+        h1_esc = html_lib.escape(h_line1)
+        h2_esc = html_lib.escape(h_line2)
+
+        metric_label = (c.get("metric_label") or "").strip()
+        metric_big = (c.get("metric_big") or "").strip()
+        metric_badge = (c.get("metric_badge") or "").strip()
+        metric_comp = html_lib.escape((c.get("metric_compare") or "").strip()[:56])
+        why = html_lib.escape((c.get("why_matters") or "").strip()[:95])
+        src = html_lib.escape((c.get("source") or "Reuters / CNBC").strip()[:36])
+
+        is_neg = "-" in metric_badge or any(w in metric_badge.lower() for w in ("miss", "weak", "down", "drop", "cut", "fall", "low"))
+        kpi_cls = "kpi-neg" if is_neg else "kpi-pos"
+        arrow = "▼" if is_neg else "▲"
+        main_kpi = f"{metric_label} {metric_big}".strip() if metric_label and metric_label not in metric_big else (metric_big or metric_label or "MARKET")
+        main_kpi_esc = html_lib.escape(main_kpi[:26])
+        badge_esc = html_lib.escape(f"{metric_badge} {arrow}".strip()) if metric_badge else ""
+
+        card_blocks.append(f"""
+        <div class="card">
+          <img class="bg-img" src="{bg_url}" alt="" />
+          <div class="scrim"></div>
+          <div class="top-block">
+            <div class="bn-wrap">
+              <div class="bn-pill">BREAKING NEWS</div>
+              <div class="bn-sub">FINANCIAL ALERT • {cat}</div>
+            </div>
+            <div class="headline">
+              <div class="h-white">{h1_esc}</div>
+              {f'<div class="h-gold">{h2_esc}</div>' if h2_esc else ''}
+            </div>
+          </div>
+          <div class="bottom-block">
+            <div class="kpi-box {kpi_cls}">
+              <div class="kpi-top">
+                <div class="kpi-main">{main_kpi_esc}</div>
+                {f'<div class="kpi-badge">{badge_esc}</div>' if badge_esc else ''}
+              </div>
+              {f'<div class="kpi-comp">{metric_comp}</div>' if metric_comp else ''}
+              <div class="kpi-strip">{strip_html}</div>
+            </div>
+            {f'<div class="why-text">{why}</div>' if why else ''}
+            <div class="footer">
+              <span>{date_str}</span>
+              <span>ที่มา: {src}</span>
+            </div>
+          </div>
+        </div>
+        """)
+
+    html_doc = f"""<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  html, body {{
+    width: {total_w}px;
+    height: {total_h}px;
+    background: #060913;
+    font-family: 'Prompt', 'Inter', sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }}
+  .grid {{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    gap: {gap}px;
+    padding: {pad}px;
+    width: {total_w}px;
+    height: {total_h}px;
+  }}
+  .card {{
+    position: relative;
+    width: {card_w}px;
+    height: {card_h}px;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #0b1120;
+    border: 2px solid rgba(148, 163, 184, 0.25);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }}
+  .bg-img {{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.12) saturate(1.18) brightness(0.92);
+    z-index: 0;
+  }}
+  .scrim {{
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      rgba(6, 9, 16, 0.96) 0%,
+      rgba(6, 9, 16, 0.84) 26%,
+      rgba(6, 9, 16, 0.16) 46%,
+      rgba(6, 9, 16, 0.12) 58%,
+      rgba(6, 9, 16, 0.92) 82%,
+      rgba(6, 9, 16, 0.98) 100%
+    );
+  }}
+  .top-block {{
+    position: relative;
+    z-index: 2;
+    padding: 40px 38px 0 38px;
+    text-align: center;
+  }}
+  .bn-wrap {{
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+  }}
+  .bn-pill {{
+    background: linear-gradient(135deg, #e11d48 0%, #b91c1c 100%);
+    color: #ffffff;
+    font-family: 'Inter', 'Prompt', sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: 2.2px;
+    padding: 9px 30px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(254, 202, 202, 0.6);
+    box-shadow: 0 0 32px rgba(229, 30, 50, 0.78), 0 6px 18px rgba(0, 0, 0, 0.6);
+  }}
+  .bn-sub {{
+    margin-top: 8px;
+    font-family: 'Inter', 'Prompt', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: rgba(248, 250, 252, 0.82);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.85);
+  }}
+  .headline {{
+    line-height: 1.24;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.92), 0 2px 4px rgba(0, 0, 0, 0.95);
+  }}
+  .h-white {{
+    font-size: 46px;
+    font-weight: 800;
+    color: #ffffff;
+  }}
+  .h-gold {{
+    font-size: 44px;
+    font-weight: 800;
+    color: #fbbf24;
+    margin-top: 4px;
+  }}
+  .bottom-block {{
+    position: relative;
+    z-index: 2;
+    padding: 0 34px 32px 34px;
+  }}
+  .kpi-box {{
+    background: rgba(10, 15, 28, 0.72);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border-radius: 22px;
+    padding: 24px 26px 20px 26px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 38px rgba(0, 0, 0, 0.65);
+  }}
+  .kpi-neg {{
+    border: 2px solid rgba(239, 68, 68, 0.78);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 26px rgba(239, 68, 68, 0.30), 0 14px 38px rgba(0, 0, 0, 0.65);
+  }}
+  .kpi-pos {{
+    border: 2px solid rgba(34, 197, 94, 0.78);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 26px rgba(34, 197, 94, 0.28), 0 14px 38px rgba(0, 0, 0, 0.65);
+  }}
+  .kpi-top {{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }}
+  .kpi-main {{
+    font-family: 'Inter', 'Prompt', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }}
+  .kpi-badge {{
+    font-family: 'Inter', 'Prompt', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+    padding: 7px 16px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }}
+  .kpi-neg .kpi-badge {{ background: linear-gradient(135deg, #ef4444, #b91c1c); }}
+  .kpi-pos .kpi-badge {{ background: linear-gradient(135deg, #22c55e, #15803d); }}
+  .kpi-comp {{
+    margin-top: 10px;
+    font-size: 21px;
+    font-weight: 500;
+    color: #cbd5e1;
+  }}
+  .kpi-strip {{
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(148, 163, 184, 0.24);
+    font-family: 'Inter', 'Prompt', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }}
+  .m-lbl {{ color: #94a3b8; }}
+  .m-up {{ color: #4ade80; }}
+  .m-dn {{ color: #f87171; }}
+  .m-amber {{ color: #fbbf24; }}
+  .m-sep {{ color: rgba(148, 163, 184, 0.4); margin: 0 6px; }}
+  .why-text {{
+    margin-top: 20px;
+    text-align: center;
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: #f1f5f9;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  }}
+  .footer {{
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(148, 163, 184, 0.25);
+    display: flex;
+    justify-content: space-between;
+    font-size: 17px;
+    font-weight: 500;
+    color: #cbd5e1;
+  }}
+</style>
+</head>
+<body>
+  <div class="grid">
+    {"".join(card_blocks)}
+  </div>
+</body>
+</html>"""
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as tf:
+        tf.write(html_doc)
+        html_path = Path(tf.name)
+    try:
+        cmd = [
+            chrome_bin,
+            "--headless=new",
+            "--disable-gpu",
+            "--no-sandbox",
+            "--disable-dev-shm-usage",
+            "--hide-scrollbars",
+            f"--window-size={total_w},{total_h}",
+            "--force-device-scale-factor=1",
+            "--virtual-time-budget=8000",
+            f"--screenshot={str(output_path)}",
+            html_path.as_uri(),
+        ]
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=45)
+        if output_path.exists() and output_path.stat().st_size > 15000:
+            return output_path
+    except Exception as e:
+        print(f"[Digest] Headless Chrome collage fallback to Pillow: {e}")
+    finally:
+        try:
+            html_path.unlink()
+        except Exception:
+            pass
+    return None
+
+
 def stitch_collage_cards(card_paths: list[Path], output_path: Path) -> Path | None:
     """Combine all 9:16 cards into one equal-sized left-to-right collage image (no Telegram edge cropping)."""
     valid = [p for p in card_paths if p and p.exists()]
@@ -1292,18 +1731,20 @@ def run_digest(force: bool = False, dry_run: bool = False):
                 "image_url": it.get("og_image") or "",
             })
 
-    # Render 9:16 dark BREAKING NEWS cards and stitch into 1 equal-sized left-to-right collage
+    # Render 10/10 Broadcast BREAKING NEWS Collage (HTML5/CSS3 + Headless Chrome, Pillow fallback)
     rendered_paths = []
     collage_path = None
     if cards_list:
-        total = len(cards_list)
-        for idx, card in enumerate(cards_list, 1):
-            out_img = BASE_DIR / f"temp_card_{idx}.png"
-            p = render_editorial_card_9x16(card, market_snap, now_bkk, idx, total, out_img)
-            if p:
-                rendered_paths.append(p)
-        if rendered_paths:
-            collage_path = stitch_collage_cards(rendered_paths, BASE_DIR / "temp_collage.png")
+        collage_path = render_broadcast_collage_html(cards_list, market_snap, now_bkk, BASE_DIR / "temp_collage.png")
+        if collage_path is None:
+            total = len(cards_list)
+            for idx, card in enumerate(cards_list, 1):
+                out_img = BASE_DIR / f"temp_card_{idx}.png"
+                p = render_editorial_card_9x16(card, market_snap, now_bkk, idx, total, out_img)
+                if p:
+                    rendered_paths.append(p)
+            if rendered_paths:
+                collage_path = stitch_collage_cards(rendered_paths, BASE_DIR / "temp_collage.png")
 
     if dry_run:
         print("=== DRY RUN DIGEST ===\n", digest_text)
