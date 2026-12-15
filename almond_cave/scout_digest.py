@@ -479,14 +479,14 @@ SYSTEM_PROMPT = """คุณคือบรรณาธิการข่าว�
 [
   {
     "category": "AI & CHIPS",
-    "headline_th": "พาดหัวไทยสั้นคมแบบนักข่าว ไม่เกิน 46 ตัวอักษร",
-    "headline_line1": "บรรทัดที่ 1 (สีขาว) จบวลีสมบูรณ์ ไม่ตัดตัวเลขออกจากหน่วย",
-    "headline_line2": "บรรทัดที่ 2 (สีทอง) ต่อความหมายคมชัด ไม่ทิ้งคำโดด",
-    "metric_label": "ชื่อตัวเลข เช่น NVDA หรือ US 10Y หรือ WTI",
-    "metric_big": "$138.81",
-    "metric_badge": "-7.35%",
-    "metric_compare": "ราคาปิดศุกร์ 4 ธ.ค. เทียบวันก่อนหน้า",
-    "why_matters": "สรุปสั้นตรงประเด็น 1-2 บรรทัดแบบคนพูด (ไม่เกิน 95 ตัวอักษร)",
+    "headline_th": "พาดหัวไทยสั้นคมแบบนักข่าว ไม่เกิน 36 ตัวอักษร",
+    "headline_line1": "บรรทัดที่ 1 (สีขาว) สั้นคมไม่เกิน 18 ตัวอักษร จบวลีไม่ตัดคำ",
+    "headline_line2": "บรรทัดที่ 2 (สีทอง) สั้นคมไม่เกิน 18 ตัวอักษร ไม่ทิ้งคำโดด",
+    "metric_label": "ชื่อสั้นไม่เกิน 10 ตัวอักษร เช่น NVDA, US 10Y, WTI, S&P 500",
+    "metric_big": "$123.62",
+    "metric_badge": "-3.34%",
+    "metric_compare": "ข้อความสั้นไม่เกิน 40 ตัวอักษร เช่น ยืดเครดิต Amazon 1 ปี • ต่ำสุดรอบ 19 เดือน",
+    "why_matters": "สรุป 1 บรรทัดสั้นคมไม่เกิน 56 ตัวอักษร (ห้ามยาวเกิน 56 ตัวอักษร)",
     "source": "Reuters / CNBC",
     "chart_symbol": "NVDA",
     "source_url": "ใส่ URL ข่าวต้นทางที่ใช้อ้างอิง (เช่น https://www.cnbc.com/...) เพื่อดึงภาพปกข่าวจริง",
@@ -1093,7 +1093,7 @@ CURATED_EDITORIAL_PHOTOS: list[tuple[tuple[str, ...], str]] = [
     (("trade", "tariff", "india", "อินเดีย", "การค้า", "ส่งออก", "shipping", "port"),
      "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1080&h=1920&q=90"),
     (("fed", "fomc", "cpi", "ppi", "yield", "10y", "เฟด", "ดอกเบี้ย", "เงินเฟ้อ", "เศรษฐกิจ", "macro"),
-     "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1080&h=1920&q=90"),
+     "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1080&h=1920&q=90"),
     (("trading", "s&p", "nasdaq", "dow", "หุ้น", "ตลาด", "wall street"),
      "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1080&h=1920&q=90"),
     (("aapl", "apple", "meta", "nflx", "amzn", "amazon", "building", "corporate", "bank", "sofi", "deal", "hq"),
@@ -1555,25 +1555,28 @@ def render_broadcast_collage_html(
     background: linear-gradient(90deg, #991b1b 0%, #dc2626 50%, #b91c1c 100%);
     color: #ffffff;
     font-family: 'Prompt', 'Inter', sans-serif;
-    font-size: 54px;
+    font-size: 52px;
     font-weight: 800;
     text-align: center;
-    padding: 28px 28px;
+    padding: 26px 28px;
     text-shadow: 0 3px 12px rgba(0,0,0,0.5);
     white-space: nowrap;
+    overflow: hidden;
   }}
   .kpi-split-body {{
     color: #ffffff;
-    font-size: 44px;
+    font-size: 40px;
     font-weight: 700;
     text-align: center;
-    padding: 30px 30px;
+    padding: 26px 28px;
     line-height: 1.32;
+    white-space: nowrap;
+    overflow: hidden;
   }}
   /* Ref 2 & 3: Metallic Gold-Bordered Luminous Glass Box */
   .kpi-gold-box {{
     border-radius: 30px;
-    padding: 36px 34px;
+    padding: 34px 32px;
     background: rgba(10, 16, 28, 0.84);
     backdrop-filter: blur(20px) saturate(150%);
     -webkit-backdrop-filter: blur(20px) saturate(150%);
@@ -1583,12 +1586,13 @@ def render_broadcast_collage_html(
   }}
   .kpi-gold-hero {{
     font-family: 'Inter', 'Prompt', sans-serif;
-    font-size: 70px;
+    font-size: 66px;
     font-weight: 900;
     line-height: 1.15;
     letter-spacing: -0.6px;
     text-shadow: 0 4px 18px rgba(0,0,0,0.8);
     white-space: nowrap;
+    overflow: hidden;
   }}
   .hero-white {{ color: #ffffff; }}
   .hero-amber {{ color: #fbbf24; }}
@@ -1596,36 +1600,39 @@ def render_broadcast_collage_html(
   .hero-green {{ color: #4ade80; }}
   .kpi-gold-sub {{
     margin-top: 18px;
-    font-size: 39px;
+    font-size: 36px;
     font-weight: 700;
     color: #f8fafc;
     line-height: 1.32;
+    white-space: nowrap;
+    overflow: hidden;
   }}
   .sub-gold {{ color: #fbbf24; }}
   .sub-sep {{ color: rgba(255,255,255,0.45); margin: 0 8px; }}
   .why-text {{
-    margin-top: 32px;
+    margin-top: 30px;
     text-align: center;
     font-size: 30px;
     font-weight: 700;
     line-height: 1.32;
     color: #ffffff;
     text-shadow: 0 4px 18px rgba(0, 0, 0, 0.98), 0 2px 5px rgba(0,0,0,1);
-    padding: 0 4px;
+    padding: 0 8px;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
   }}
   .footer-bar {{
     position: relative;
     z-index: 2;
     background: rgba(5, 8, 15, 0.94);
     border-top: 1.5px solid rgba(148, 163, 184, 0.28);
-    padding: 26px 36px;
+    padding: 24px 32px;
     text-align: center;
-    font-size: 30px;
+    font-size: 28px;
     font-weight: 600;
     color: rgba(255, 255, 255, 0.88);
+    white-space: nowrap;
+    overflow: hidden;
   }}
 </style>
 </head>
@@ -1633,6 +1640,26 @@ def render_broadcast_collage_html(
   <div class="grid">
     {"".join(card_blocks)}
   </div>
+  <script>
+    function fitAllText() {{
+      const selectors = ['.h-white', '.h-gold', '.kpi-split-hdr', '.kpi-split-body', '.kpi-gold-hero', '.kpi-gold-sub', '.why-text', '.footer-bar'];
+      document.querySelectorAll(selectors.join(',')).forEach(el => {{
+        el.style.whiteSpace = 'nowrap';
+        let fs = parseFloat(window.getComputedStyle(el).fontSize);
+        const minFs = el.classList.contains('why-text') || el.classList.contains('footer-bar') ? 18 : 24;
+        while (el.scrollWidth > el.clientWidth + 1 && fs > minFs) {{
+          fs -= 1.5;
+          el.style.fontSize = fs + 'px';
+        }}
+      }});
+    }}
+    if (document.fonts && document.fonts.ready) {{
+      document.fonts.ready.then(fitAllText);
+    }} else {{
+      window.addEventListener('load', fitAllText);
+    }}
+    setTimeout(fitAllText, 1200);
+  </script>
 </body>
 </html>"""
 
