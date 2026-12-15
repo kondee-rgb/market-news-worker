@@ -30,6 +30,8 @@ jobs:
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           DEST_CHAT_ID: ${{ secrets.DEST_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PORTFOLIO_TICKERS: ${{ secrets.PORTFOLIO_TICKERS }}
+          WATCHLIST_TICKERS: ${{ secrets.WATCHLIST_TICKERS }}
         run: python -u almond_cave/scout_digest.py --force
       - name: Save Digest State
         if: always()
