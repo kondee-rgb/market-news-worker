@@ -1944,8 +1944,8 @@
   },
   "PUCT": {
     "first_seen": "2026-12-11T08:26:22.363306",
-    "last_seen": "2026-12-11T08:26:22.363306",
-    "mention_count": 1,
+    "last_seen": "2026-12-16T23:31:00.202317",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "JPY": {
@@ -2233,6 +2233,12 @@
   "ABSI": {
     "first_seen": "2026-12-15T12:12:38.402841",
     "last_seen": "2026-12-15T12:12:38.402841",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "GW": {
+    "first_seen": "2026-12-16T23:31:00.202317",
+    "last_seen": "2026-12-16T23:31:00.202317",
     "mention_count": 1,
     "source": "channel_143"
   }
