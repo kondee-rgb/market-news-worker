@@ -300,8 +300,8 @@
   },
   "MU": {
     "first_seen": "2026-11-05T17:44:42.563290",
-    "last_seen": "2026-12-17T06:33:56.575692",
-    "mention_count": 47,
+    "last_seen": "2026-12-17T10:23:07.595069",
+    "mention_count": 48,
     "source": "ข่าวหุ้น 143"
   },
   "ENPH": {
@@ -2239,6 +2239,12 @@
   "GW": {
     "first_seen": "2026-12-16T23:31:00.202317",
     "last_seen": "2026-12-16T23:31:00.202317",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "HBM": {
+    "first_seen": "2026-12-17T10:24:10.422918",
+    "last_seen": "2026-12-17T10:24:10.422918",
     "mention_count": 1,
     "source": "channel_143"
   }
