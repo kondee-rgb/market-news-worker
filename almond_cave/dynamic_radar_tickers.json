@@ -2247,5 +2247,23 @@
     "last_seen": "2026-12-17T10:24:10.422918",
     "mention_count": 1,
     "source": "channel_143"
+  },
+  "MRNA": {
+    "first_seen": "2026-12-17T11:53:42.597477",
+    "last_seen": "2026-12-17T11:53:42.597477",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "MRK": {
+    "first_seen": "2026-12-17T11:53:42.597477",
+    "last_seen": "2026-12-17T11:53:42.597477",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "DFS": {
+    "first_seen": "2026-12-17T11:54:45.595085",
+    "last_seen": "2026-12-17T11:54:45.595085",
+    "mention_count": 1,
+    "source": "channel_143"
   }
 }
