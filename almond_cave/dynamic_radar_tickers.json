@@ -156,8 +156,8 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-17T16:00:58.127071",
-    "mention_count": 195,
+    "last_seen": "2026-12-18T16:54:01.366326",
+    "mention_count": 196,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -180,8 +180,8 @@
   },
   "GOOGL": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-14T22:57:05.235994",
-    "mention_count": 64,
+    "last_seen": "2026-12-18T16:54:01.366326",
+    "mention_count": 65,
     "source": "ข่าวหุ้น 143"
   },
   "OKTA": {
@@ -300,8 +300,8 @@
   },
   "MU": {
     "first_seen": "2026-11-05T17:44:42.563290",
-    "last_seen": "2026-12-18T11:03:55.785420",
-    "mention_count": 55,
+    "last_seen": "2026-12-18T16:54:01.366326",
+    "mention_count": 56,
     "source": "ข่าวหุ้น 143"
   },
   "ENPH": {
@@ -882,8 +882,8 @@
   },
   "NKE": {
     "first_seen": "2026-11-25T05:40:23.410295",
-    "last_seen": "2026-12-11T21:41:13.818076",
-    "mention_count": 3,
+    "last_seen": "2026-12-18T16:54:01.366326",
+    "mention_count": 4,
     "source": "channel_143"
   },
   "INSM": {
@@ -2269,6 +2269,24 @@
   "YM": {
     "first_seen": "2026-12-18T10:40:52.691646",
     "last_seen": "2026-12-18T10:40:52.691646",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "SPOT": {
+    "first_seen": "2026-12-18T16:54:01.366326",
+    "last_seen": "2026-12-18T16:54:01.366326",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "CCL": {
+    "first_seen": "2026-12-18T16:54:01.366326",
+    "last_seen": "2026-12-18T16:54:01.366326",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "PGR": {
+    "first_seen": "2026-12-18T16:54:01.366326",
+    "last_seen": "2026-12-18T16:54:01.366326",
     "mention_count": 1,
     "source": "channel_143"
   }
