@@ -102,8 +102,8 @@
   },
   "ORCL": {
     "first_seen": "2026-11-03T01:16:07.583541",
-    "last_seen": "2026-12-15T23:17:09.871946",
-    "mention_count": 50,
+    "last_seen": "2026-12-19T01:05:36.020287",
+    "mention_count": 51,
     "source": "ข่าวหุ้น 143"
   },
   "SPY": {
@@ -1908,8 +1908,8 @@
   },
   "ET": {
     "first_seen": "2026-12-10T08:52:53.180572",
-    "last_seen": "2026-12-10T08:52:53.180572",
-    "mention_count": 1,
+    "last_seen": "2026-12-19T01:05:37.874000",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "BEA": {
@@ -2287,6 +2287,12 @@
   "PGR": {
     "first_seen": "2026-12-18T16:54:01.366326",
     "last_seen": "2026-12-18T16:54:01.366326",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "FERC": {
+    "first_seen": "2026-12-19T01:05:37.874000",
+    "last_seen": "2026-12-19T01:05:37.874000",
     "mention_count": 1,
     "source": "channel_143"
   }
