@@ -9,10 +9,12 @@ never double-post.
 """
 
 import os
+import re
 import sys
 import json
 import asyncio
 import logging
+from difflib import SequenceMatcher
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -46,6 +48,37 @@ logger = logging.getLogger("cron_relay")
 STATE_FILE = Path(__file__).resolve().parent / "relay_state.json"
 
 
+def _normalize_for_dedup(text: str) -> str:
+    t = re.sub(r"[━─\-=*_•]+", " ", text or "")
+    t = re.sub(r"\s+", " ", t).strip().lower()
+    return t
+
+
+def is_duplicate_of_dest(cleaned_text: str, dest_texts: list[str], threshold: float = 0.92) -> bool:
+    """True only when a message is genuinely the same full message (>=92% match),
+    NOT when a deep-dive thread or update merely shares a first-line headline/header."""
+    norm_new = _normalize_for_dedup(cleaned_text)
+    if not norm_new:
+        return False
+    n_len = len(norm_new)
+    for dt in dest_texts:
+        norm_old = _normalize_for_dedup(dt)
+        if not norm_old:
+            continue
+        if norm_new == norm_old:
+            return True
+        o_len = len(norm_old)
+        ratio_len = min(n_len, o_len) / max(n_len, o_len)
+        # Only compare similarity when lengths are close (a follow-up/expansion will differ in length)
+        if ratio_len < 0.85:
+            continue
+        # Fast pre-check on head+tail before full SequenceMatcher
+        if SequenceMatcher(None, norm_new[:400], norm_old[:400]).ratio() >= threshold:
+            if n_len <= 400 or SequenceMatcher(None, norm_new, norm_old).ratio() >= threshold:
+                return True
+    return False
+
+
 def load_state() -> dict:
     if STATE_FILE.exists():
         try:
@@ -74,6 +107,7 @@ async def run_cron_cycle(loop_count: int = 1, interval_sec: int = 60):
     last_src_id = state["last_src_id"]
     msg_map.update(state["msg_map"])
 
+    # Detach real-time @client.on handler so cron polling never double-sends messages
     try:
         client.remove_event_handler(handle_new_message)
     except Exception:
@@ -148,14 +182,8 @@ async def run_cron_cycle(loop_count: int = 1, interval_sec: int = 60):
                     logger.info(f"🚫 [Filter Skip] SRC {m.id}")
                     continue
 
-                # Deduplicate against DEST messages (ignore separator lines like ━━━ so they don't collide)
-                lines = [
-                    ln.strip()
-                    for ln in (cleaned_text or "").splitlines()
-                    if len(ln.strip()) >= 12 and not set(ln.strip()).issubset({"━", "─", "-", "=", "*", " "})
-                ]
-                probe = lines[0][:65] if lines else (cleaned_text or "")[:65]
-                if probe and any(probe in dt for dt in dest_texts):
+                # Deduplicate only true duplicates (>=92% full-text similarity), never deep-dives sharing line 1
+                if cleaned_text and is_duplicate_of_dest(cleaned_text, dest_texts):
                     logger.info(f"⏭️ [Dedup Skip] SRC {m.id}")
                     continue
 
