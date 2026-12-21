@@ -5,8 +5,8 @@
     "source": "ข่าวหุ้น 143"
   },
   "CRWD": {
-    "mention_count": 24,
-    "last_seen": "2026-12-10T00:20:23.008675",
+    "mention_count": 25,
+    "last_seen": "2026-12-21T20:55:05.860955",
     "source": "ข่าวหุ้น 143"
   },
   "SMCI": {
@@ -138,8 +138,8 @@
   },
   "PLTR": {
     "first_seen": "2026-11-03T01:16:07.583541",
-    "last_seen": "2026-12-12T08:26:07.254765",
-    "mention_count": 26,
+    "last_seen": "2026-12-21T20:55:05.860955",
+    "mention_count": 28,
     "source": "ข่าวหุ้น 143"
   },
   "MSFT": {
@@ -156,8 +156,8 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-21T17:48:24.383141",
-    "mention_count": 203,
+    "last_seen": "2026-12-21T20:55:05.860955",
+    "mention_count": 205,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -546,8 +546,8 @@
   },
   "PANW": {
     "first_seen": "2026-11-19T15:23:37.833811",
-    "last_seen": "2026-12-10T00:20:23.008675",
-    "mention_count": 13,
+    "last_seen": "2026-12-21T20:55:05.860955",
+    "mention_count": 14,
     "source": "ข่าวหุ้น 143"
   },
   "LOW": {
@@ -702,8 +702,8 @@
   },
   "MELI": {
     "first_seen": "2026-11-22T17:24:42.330279",
-    "last_seen": "2026-12-01T11:57:14.318810",
-    "mention_count": 2,
+    "last_seen": "2026-12-21T20:55:05.860955",
+    "mention_count": 3,
     "source": "ข่าวหุ้น 143"
   },
   "HCA": {
@@ -1470,8 +1470,8 @@
   },
   "MS": {
     "first_seen": "2026-12-01T11:03:17.067647",
-    "last_seen": "2026-12-01T11:57:14.318810",
-    "mention_count": 3,
+    "last_seen": "2026-12-21T20:55:05.860955",
+    "mention_count": 4,
     "source": "channel_143"
   },
   "WCN": {
@@ -1488,8 +1488,8 @@
   },
   "APO": {
     "first_seen": "2026-12-01T11:57:14.318810",
-    "last_seen": "2026-12-01T11:57:14.318810",
-    "mention_count": 1,
+    "last_seen": "2026-12-21T20:55:05.860955",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "CTAS": {
@@ -1506,8 +1506,8 @@
   },
   "LULU": {
     "first_seen": "2026-12-01T11:57:14.318810",
-    "last_seen": "2026-12-09T13:36:39.087384",
-    "mention_count": 3,
+    "last_seen": "2026-12-21T20:55:05.860955",
+    "mention_count": 4,
     "source": "channel_143"
   },
   "COST": {
@@ -1836,8 +1836,8 @@
   },
   "BIRK": {
     "first_seen": "2026-12-09T13:36:39.087384",
-    "last_seen": "2026-12-09T13:36:39.087384",
-    "mention_count": 1,
+    "last_seen": "2026-12-21T20:55:05.860955",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "DECK": {
