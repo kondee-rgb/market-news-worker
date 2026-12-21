@@ -150,8 +150,8 @@
   },
   "AMZN": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-21T14:01:56.958522",
-    "mention_count": 42,
+    "last_seen": "2026-12-21T21:32:59.719026",
+    "mention_count": 43,
     "source": "ข่าวหุ้น 143"
   },
   "NVDA": {
@@ -162,8 +162,8 @@
   },
   "META": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-21T14:01:55.052118",
-    "mention_count": 32,
+    "last_seen": "2026-12-21T21:32:59.719026",
+    "mention_count": 33,
     "source": "ข่าวหุ้น 143"
   },
   "AAPL": {
@@ -180,8 +180,8 @@
   },
   "GOOGL": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-21T14:02:59.672314",
-    "mention_count": 69,
+    "last_seen": "2026-12-21T21:32:59.719026",
+    "mention_count": 70,
     "source": "ข่าวหุ้น 143"
   },
   "OKTA": {
@@ -246,8 +246,8 @@
   },
   "CRWV": {
     "first_seen": "2026-11-03T01:16:07.744392",
-    "last_seen": "2026-12-20T11:30:33.083543",
-    "mention_count": 30,
+    "last_seen": "2026-12-21T21:32:59.719026",
+    "mention_count": 31,
     "source": "ข่าวหุ้น 143"
   },
   "ON": {
@@ -288,8 +288,8 @@
   },
   "ASTS": {
     "first_seen": "2026-11-03T01:52:18.470606",
-    "last_seen": "2026-11-22T17:22:16.878068",
-    "mention_count": 2,
+    "last_seen": "2026-12-21T21:32:59.719026",
+    "mention_count": 3,
     "source": "ข่าวหุ้น 143"
   },
   "ASML": {
@@ -402,8 +402,8 @@
   },
   "AVGO": {
     "first_seen": "2026-11-14T03:42:48.748957",
-    "last_seen": "2026-12-21T14:01:55.052118",
-    "mention_count": 32,
+    "last_seen": "2026-12-21T21:32:59.719026",
+    "mention_count": 33,
     "source": "ข่าวหุ้น 143"
   },
   "ECB": {
@@ -2154,8 +2154,8 @@
   },
   "ABBV": {
     "first_seen": "2026-12-14T14:24:10.791968",
-    "last_seen": "2026-12-21T14:02:59.672314",
-    "mention_count": 4,
+    "last_seen": "2026-12-21T21:32:59.719026",
+    "mention_count": 5,
     "source": "channel_143"
   },
   "AZN": {
@@ -2310,14 +2310,14 @@
   },
   "XE": {
     "first_seen": "2026-12-21T14:01:55.052118",
-    "last_seen": "2026-12-21T14:01:55.052118",
-    "mention_count": 1,
+    "last_seen": "2026-12-21T21:32:59.719026",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "VST": {
     "first_seen": "2026-12-21T14:01:55.052118",
-    "last_seen": "2026-12-21T14:01:55.052118",
-    "mention_count": 1,
+    "last_seen": "2026-12-21T21:32:59.719026",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "KNOP": {
@@ -2334,8 +2334,8 @@
   },
   "VKTX": {
     "first_seen": "2026-12-21T14:01:56.958522",
-    "last_seen": "2026-12-21T14:01:56.958522",
-    "mention_count": 1,
+    "last_seen": "2026-12-21T21:32:59.719026",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "DD": {
@@ -2346,8 +2346,8 @@
   },
   "CARS": {
     "first_seen": "2026-12-21T14:01:56.958522",
-    "last_seen": "2026-12-21T14:01:56.958522",
-    "mention_count": 1,
+    "last_seen": "2026-12-21T21:32:59.719026",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "NVO": {
@@ -2376,8 +2376,8 @@
   },
   "COF": {
     "first_seen": "2026-12-21T14:01:56.958522",
-    "last_seen": "2026-12-21T14:01:56.958522",
-    "mention_count": 1,
+    "last_seen": "2026-12-21T21:32:59.719026",
+    "mention_count": 2,
     "source": "channel_143"
   }
 }
