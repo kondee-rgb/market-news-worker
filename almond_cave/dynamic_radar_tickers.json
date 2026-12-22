@@ -114,8 +114,8 @@
   },
   "BTC": {
     "first_seen": "2026-11-03T01:16:07.583541",
-    "last_seen": "2026-12-04T07:54:36.032412",
-    "mention_count": 24,
+    "last_seen": "2026-12-22T23:32:31.747202",
+    "mention_count": 25,
     "source": "ข่าวหุ้น 143"
   },
   "IREN": {
@@ -540,8 +540,8 @@
   },
   "EIA": {
     "first_seen": "2026-11-19T15:23:37.833811",
-    "last_seen": "2026-11-19T15:23:37.833811",
-    "mention_count": 1,
+    "last_seen": "2026-12-22T23:31:29.168433",
+    "mention_count": 2,
     "source": "ข่าวหุ้น 143"
   },
   "PANW": {
@@ -948,8 +948,8 @@
   },
   "STX": {
     "first_seen": "2026-11-25T12:20:12.074346",
-    "last_seen": "2026-12-10T00:20:23.008675",
-    "mention_count": 8,
+    "last_seen": "2026-12-22T23:31:29.168433",
+    "mention_count": 9,
     "source": "channel_143"
   },
   "RTY": {
@@ -2383,6 +2383,18 @@
   "RDIMM": {
     "first_seen": "2026-12-22T04:42:58.756391",
     "last_seen": "2026-12-22T04:42:58.756391",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "RL": {
+    "first_seen": "2026-12-22T23:31:29.168433",
+    "last_seen": "2026-12-22T23:31:29.168433",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "DHR": {
+    "first_seen": "2026-12-22T23:31:29.168433",
+    "last_seen": "2026-12-22T23:31:29.168433",
     "mention_count": 1,
     "source": "channel_143"
   }
