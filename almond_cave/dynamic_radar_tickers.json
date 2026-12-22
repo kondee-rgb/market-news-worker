@@ -300,8 +300,8 @@
   },
   "MU": {
     "first_seen": "2026-11-05T17:44:42.563290",
-    "last_seen": "2026-12-21T14:02:59.672314",
-    "mention_count": 57,
+    "last_seen": "2026-12-22T04:44:01.706776",
+    "mention_count": 58,
     "source": "ข่าวหุ้น 143"
   },
   "ENPH": {
@@ -2378,6 +2378,12 @@
     "first_seen": "2026-12-21T14:01:56.958522",
     "last_seen": "2026-12-21T21:32:59.719026",
     "mention_count": 2,
+    "source": "channel_143"
+  },
+  "RDIMM": {
+    "first_seen": "2026-12-22T04:42:58.756391",
+    "last_seen": "2026-12-22T04:42:58.756391",
+    "mention_count": 1,
     "source": "channel_143"
   }
 }
