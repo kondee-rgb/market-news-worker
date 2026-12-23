@@ -75,13 +75,13 @@
     "source": "ข่าวหุ้น 143"
   },
   "KLAC": {
-    "mention_count": 7,
-    "last_seen": "2026-12-09T13:37:23.702090",
+    "mention_count": 8,
+    "last_seen": "2026-12-23T08:01:19.276392",
     "source": "ข่าวหุ้น 143"
   },
   "INTC": {
-    "mention_count": 16,
-    "last_seen": "2026-12-23T04:26:03.610885",
+    "mention_count": 18,
+    "last_seen": "2026-12-23T07:57:06.323669",
     "source": "ข่าวหุ้น 143"
   },
   "WULF": {
@@ -156,8 +156,8 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-23T04:26:03.610885",
-    "mention_count": 211,
+    "last_seen": "2026-12-23T07:55:58.504047",
+    "mention_count": 212,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -300,8 +300,8 @@
   },
   "MU": {
     "first_seen": "2026-11-05T17:44:42.563290",
-    "last_seen": "2026-12-22T08:05:32.776501",
-    "mention_count": 59,
+    "last_seen": "2026-12-23T08:01:19.276392",
+    "mention_count": 60,
     "source": "ข่าวหุ้น 143"
   },
   "ENPH": {
@@ -396,8 +396,8 @@
   },
   "AMAT": {
     "first_seen": "2026-11-14T03:42:48.748957",
-    "last_seen": "2026-12-09T13:37:23.702090",
-    "mention_count": 4,
+    "last_seen": "2026-12-23T08:01:19.276392",
+    "mention_count": 5,
     "source": "ข่าวหุ้น 143"
   },
   "AVGO": {
@@ -996,8 +996,8 @@
   },
   "LRCX": {
     "first_seen": "2026-11-25T23:02:39.574328",
-    "last_seen": "2026-12-09T13:37:23.702090",
-    "mention_count": 4,
+    "last_seen": "2026-12-23T08:01:19.276392",
+    "mention_count": 5,
     "source": "channel_143"
   },
   "HUMN": {
