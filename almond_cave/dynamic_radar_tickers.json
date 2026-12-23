@@ -138,8 +138,8 @@
   },
   "PLTR": {
     "first_seen": "2026-11-03T01:16:07.583541",
-    "last_seen": "2026-12-21T20:55:05.860955",
-    "mention_count": 28,
+    "last_seen": "2026-12-23T20:41:35.257695",
+    "mention_count": 30,
     "source": "ข่าวหุ้น 143"
   },
   "MSFT": {
@@ -402,8 +402,8 @@
   },
   "AVGO": {
     "first_seen": "2026-11-14T03:42:48.748957",
-    "last_seen": "2026-12-21T21:32:59.719026",
-    "mention_count": 33,
+    "last_seen": "2026-12-23T20:41:35.257695",
+    "mention_count": 36,
     "source": "ข่าวหุ้น 143"
   },
   "ECB": {
@@ -2437,6 +2437,18 @@
   "CTA": {
     "first_seen": "2026-12-23T16:53:13.855549",
     "last_seen": "2026-12-23T16:53:13.855549",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "LEAPS": {
+    "first_seen": "2026-12-23T20:41:33.496806",
+    "last_seen": "2026-12-23T20:41:33.496806",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "BTRW": {
+    "first_seen": "2026-12-23T20:41:35.257695",
+    "last_seen": "2026-12-23T20:41:35.257695",
     "mention_count": 1,
     "source": "channel_143"
   }
