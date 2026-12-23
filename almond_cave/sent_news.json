@@ -6358,5 +6358,17 @@
     "title": "Morning Call Sheet: Chip volatility, PCE inflation and housing market outlook",
     "source": "CNBC",
     "iso_timestamp": "2026-12-23T20:04:21.741257+00:00"
+  },
+  {
+    "key": "premarket_radar_20261223",
+    "title": "Pre-Market Significant Signals Technical Radar",
+    "source": "Scout Technical Engine",
+    "iso_timestamp": "2026-12-23T20:35:53.404891+00:00"
+  },
+  {
+    "key": "jang_33af647e764c",
+    "title": "US Consumer Spending Picks Up, Core PCE Inflation Rises 0.2%",
+    "source": "Bloomberg.com",
+    "iso_timestamp": "2026-12-23T20:35:53.404891+00:00"
   }
 ]
