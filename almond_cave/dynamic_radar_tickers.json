@@ -156,8 +156,8 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-23T09:21:59.347667",
-    "mention_count": 213,
+    "last_seen": "2026-12-23T13:07:07.258715",
+    "mention_count": 214,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -378,8 +378,8 @@
   },
   "SPCX": {
     "first_seen": "2026-11-05T17:44:42.595825",
-    "last_seen": "2026-12-17T06:51:16.007707",
-    "mention_count": 34,
+    "last_seen": "2026-12-23T13:07:07.258715",
+    "mention_count": 35,
     "source": "ข่าวหุ้น 143"
   },
   "SWKS": {
@@ -1752,8 +1752,8 @@
   },
   "NDA": {
     "first_seen": "2026-12-09T13:34:58.831008",
-    "last_seen": "2026-12-09T13:35:12.558845",
-    "mention_count": 4,
+    "last_seen": "2026-12-23T13:07:07.258715",
+    "mention_count": 5,
     "source": "channel_143"
   },
   "DMA": {
@@ -2395,6 +2395,42 @@
   "DHR": {
     "first_seen": "2026-12-22T23:31:29.168433",
     "last_seen": "2026-12-22T23:31:29.168433",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "USAR": {
+    "first_seen": "2026-12-23T13:07:07.258715",
+    "last_seen": "2026-12-23T13:07:07.258715",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "ALOY": {
+    "first_seen": "2026-12-23T13:07:07.258715",
+    "last_seen": "2026-12-23T13:07:07.258715",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "CMPS": {
+    "first_seen": "2026-12-23T13:07:07.258715",
+    "last_seen": "2026-12-23T13:07:07.258715",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "KBH": {
+    "first_seen": "2026-12-23T13:07:07.258715",
+    "last_seen": "2026-12-23T13:07:07.258715",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "MP": {
+    "first_seen": "2026-12-23T13:07:07.258715",
+    "last_seen": "2026-12-23T13:07:07.258715",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "CRML": {
+    "first_seen": "2026-12-23T13:07:07.258715",
+    "last_seen": "2026-12-23T13:07:07.258715",
     "mention_count": 1,
     "source": "channel_143"
   }
