@@ -156,8 +156,8 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-23T23:13:34.981803",
-    "mention_count": 216,
+    "last_seen": "2026-12-24T03:29:38.340306",
+    "mention_count": 217,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -2455,6 +2455,12 @@
   "WOLF": {
     "first_seen": "2026-12-23T21:07:46.332377",
     "last_seen": "2026-12-23T21:07:46.332377",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "WTO": {
+    "first_seen": "2026-12-24T03:29:38.340306",
+    "last_seen": "2026-12-24T03:29:38.340306",
     "mention_count": 1,
     "source": "channel_143"
   }
