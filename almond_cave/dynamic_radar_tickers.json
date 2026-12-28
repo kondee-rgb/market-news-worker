@@ -432,8 +432,8 @@
   },
   "NYT": {
     "first_seen": "2026-11-19T15:23:18.582989",
-    "last_seen": "2026-12-24T11:01:46.471874",
-    "mention_count": 3,
+    "last_seen": "2026-12-28T09:04:48.320043",
+    "mention_count": 4,
     "source": "ข่าวหุ้น 143"
   },
   "IRGC": {
@@ -2467,6 +2467,12 @@
   "GB": {
     "first_seen": "2026-12-27T04:36:51.745434",
     "last_seen": "2026-12-27T04:36:51.745434",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "ICE": {
+    "first_seen": "2026-12-28T08:51:27.025916",
+    "last_seen": "2026-12-28T08:51:27.025916",
     "mention_count": 1,
     "source": "channel_143"
   }
