@@ -102,8 +102,8 @@
   },
   "ORCL": {
     "first_seen": "2026-11-03T01:16:07.583541",
-    "last_seen": "2026-12-21T14:01:55.052118",
-    "mention_count": 52,
+    "last_seen": "2026-12-28T11:07:44.683621",
+    "mention_count": 53,
     "source": "ข่าวหุ้น 143"
   },
   "SPY": {
@@ -144,8 +144,8 @@
   },
   "MSFT": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-21T14:01:55.052118",
-    "mention_count": 45,
+    "last_seen": "2026-12-28T11:07:44.683621",
+    "mention_count": 46,
     "source": "ข่าวหุ้น 143"
   },
   "AMZN": {
@@ -156,8 +156,8 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-28T06:54:42.801076",
-    "mention_count": 229,
+    "last_seen": "2026-12-28T11:07:44.683621",
+    "mention_count": 230,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -180,8 +180,8 @@
   },
   "GOOGL": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-21T21:32:59.719026",
-    "mention_count": 70,
+    "last_seen": "2026-12-28T11:07:44.683621",
+    "mention_count": 71,
     "source": "ข่าวหุ้น 143"
   },
   "OKTA": {
@@ -300,8 +300,8 @@
   },
   "MU": {
     "first_seen": "2026-11-05T17:44:42.563290",
-    "last_seen": "2026-12-27T04:36:51.745434",
-    "mention_count": 62,
+    "last_seen": "2026-12-28T11:07:44.683621",
+    "mention_count": 63,
     "source": "ข่าวหุ้น 143"
   },
   "ENPH": {
@@ -942,8 +942,8 @@
   },
   "SNDK": {
     "first_seen": "2026-11-25T12:20:12.074346",
-    "last_seen": "2026-12-12T08:26:11.664428",
-    "mention_count": 17,
+    "last_seen": "2026-12-28T11:07:44.683621",
+    "mention_count": 18,
     "source": "channel_143"
   },
   "STX": {
@@ -1800,8 +1800,8 @@
   },
   "JNJ": {
     "first_seen": "2026-12-09T13:35:18.344675",
-    "last_seen": "2026-12-09T13:35:20.170354",
-    "mention_count": 2,
+    "last_seen": "2026-12-28T11:07:44.683621",
+    "mention_count": 3,
     "source": "channel_143"
   },
   "BDC": {
@@ -2256,8 +2256,8 @@
   },
   "MRK": {
     "first_seen": "2026-12-17T11:53:42.597477",
-    "last_seen": "2026-12-17T11:53:42.597477",
-    "mention_count": 1,
+    "last_seen": "2026-12-28T11:07:44.683621",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "DFS": {
@@ -2473,6 +2473,12 @@
   "ICE": {
     "first_seen": "2026-12-28T08:51:27.025916",
     "last_seen": "2026-12-28T08:51:27.025916",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "PG": {
+    "first_seen": "2026-12-28T11:07:44.683621",
+    "last_seen": "2026-12-28T11:07:44.683621",
     "mention_count": 1,
     "source": "channel_143"
   }
