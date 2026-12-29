@@ -2280,8 +2280,8 @@
   },
   "CCL": {
     "first_seen": "2026-12-18T16:54:01.366326",
-    "last_seen": "2026-12-18T16:54:01.366326",
-    "mention_count": 1,
+    "last_seen": "2026-12-29T04:18:11.303759",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "PGR": {
@@ -2486,6 +2486,12 @@
     "first_seen": "2026-12-28T13:55:11.622633",
     "last_seen": "2026-12-28T14:02:22.030269",
     "mention_count": 2,
+    "source": "channel_143"
+  },
+  "RCL": {
+    "first_seen": "2026-12-29T04:18:11.303759",
+    "last_seen": "2026-12-29T04:18:11.303759",
+    "mention_count": 1,
     "source": "channel_143"
   }
 }
