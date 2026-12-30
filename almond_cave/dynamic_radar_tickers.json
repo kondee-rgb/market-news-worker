@@ -102,8 +102,8 @@
   },
   "ORCL": {
     "first_seen": "2026-11-03T01:16:07.583541",
-    "last_seen": "2026-12-28T11:07:44.683621",
-    "mention_count": 53,
+    "last_seen": "2026-12-30T09:20:23.563557",
+    "mention_count": 55,
     "source": "ข่าวหุ้น 143"
   },
   "SPY": {
@@ -144,8 +144,8 @@
   },
   "MSFT": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-28T11:07:44.683621",
-    "mention_count": 46,
+    "last_seen": "2026-12-30T09:04:56.352200",
+    "mention_count": 47,
     "source": "ข่าวหุ้น 143"
   },
   "AMZN": {
@@ -156,8 +156,8 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-29T23:22:41.238458",
-    "mention_count": 234,
+    "last_seen": "2026-12-30T09:20:23.563557",
+    "mention_count": 237,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -180,8 +180,8 @@
   },
   "GOOGL": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2026-12-29T23:22:41.238458",
-    "mention_count": 75,
+    "last_seen": "2026-12-30T09:04:56.352200",
+    "mention_count": 76,
     "source": "ข่าวหุ้น 143"
   },
   "OKTA": {
@@ -300,8 +300,8 @@
   },
   "MU": {
     "first_seen": "2026-11-05T17:44:42.563290",
-    "last_seen": "2026-12-29T23:22:41.238458",
-    "mention_count": 66,
+    "last_seen": "2026-12-30T09:12:11.442845",
+    "mention_count": 67,
     "source": "ข่าวหุ้น 143"
   },
   "ENPH": {
@@ -402,8 +402,8 @@
   },
   "AVGO": {
     "first_seen": "2026-11-14T03:42:48.748957",
-    "last_seen": "2026-12-28T05:48:39.638554",
-    "mention_count": 37,
+    "last_seen": "2026-12-30T09:20:23.563557",
+    "mention_count": 39,
     "source": "ข่าวหุ้น 143"
   },
   "ECB": {
@@ -852,8 +852,8 @@
   },
   "DRAM": {
     "first_seen": "2026-11-25T05:40:23.410295",
-    "last_seen": "2026-12-04T02:37:32.405277",
-    "mention_count": 3,
+    "last_seen": "2026-12-30T09:04:56.352200",
+    "mention_count": 4,
     "source": "channel_143"
   },
   "SOXX": {
@@ -2497,6 +2497,12 @@
   "HPC": {
     "first_seen": "2026-12-29T07:05:51.003649",
     "last_seen": "2026-12-29T07:05:51.003649",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "FOMO": {
+    "first_seen": "2026-12-30T09:04:58.221731",
+    "last_seen": "2026-12-30T09:04:58.221731",
     "mention_count": 1,
     "source": "channel_143"
   }
