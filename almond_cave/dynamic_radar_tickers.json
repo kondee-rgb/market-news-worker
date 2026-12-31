@@ -480,8 +480,8 @@
   },
   "CVX": {
     "first_seen": "2026-11-19T15:23:37.833811",
-    "last_seen": "2026-12-04T18:33:01.342977",
-    "mention_count": 5,
+    "last_seen": "2026-12-31T08:56:40.286163",
+    "mention_count": 6,
     "source": "ข่าวหุ้น 143"
   },
   "FCX": {
@@ -510,8 +510,8 @@
   },
   "XOM": {
     "first_seen": "2026-11-19T15:23:37.833811",
-    "last_seen": "2026-12-29T15:59:22.153852",
-    "mention_count": 6,
+    "last_seen": "2026-12-31T08:56:40.286163",
+    "mention_count": 7,
     "source": "ข่าวหุ้น 143"
   },
   "HUM": {
@@ -1962,14 +1962,14 @@
   },
   "UAL": {
     "first_seen": "2026-12-11T21:40:10.948019",
-    "last_seen": "2026-12-11T21:40:10.948019",
-    "mention_count": 1,
+    "last_seen": "2026-12-31T08:56:40.286163",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "DAL": {
     "first_seen": "2026-12-11T21:40:10.948019",
-    "last_seen": "2026-12-29T15:59:22.153852",
-    "mention_count": 4,
+    "last_seen": "2026-12-31T08:56:40.286163",
+    "mention_count": 5,
     "source": "channel_143"
   },
   "PFG": {
@@ -2004,8 +2004,8 @@
   },
   "LEN": {
     "first_seen": "2026-12-11T21:41:13.818076",
-    "last_seen": "2026-12-11T21:41:13.818076",
-    "mention_count": 1,
+    "last_seen": "2026-12-31T08:59:46.620841",
+    "mention_count": 2,
     "source": "channel_143"
   },
   "DXCM": {
@@ -2503,6 +2503,12 @@
   "FOMO": {
     "first_seen": "2026-12-30T09:04:58.221731",
     "last_seen": "2026-12-30T09:04:58.221731",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "DHI": {
+    "first_seen": "2026-12-31T08:59:46.620841",
+    "last_seen": "2026-12-31T08:59:46.620841",
     "mention_count": 1,
     "source": "channel_143"
   }
