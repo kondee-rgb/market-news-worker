@@ -156,8 +156,8 @@
   },
   "NVDA": {
     "first_seen": "2026-11-03T01:16:07.592051",
-    "last_seen": "2027-01-01T11:22:41.221762",
-    "mention_count": 240,
+    "last_seen": "2027-01-01T12:08:11.859075",
+    "mention_count": 241,
     "source": "ข่าวหุ้น 143"
   },
   "META": {
@@ -480,8 +480,8 @@
   },
   "CVX": {
     "first_seen": "2026-11-19T15:23:37.833811",
-    "last_seen": "2026-12-31T08:56:40.286163",
-    "mention_count": 6,
+    "last_seen": "2027-01-01T12:08:11.859075",
+    "mention_count": 8,
     "source": "ข่าวหุ้น 143"
   },
   "FCX": {
@@ -1098,8 +1098,8 @@
   },
   "STLA": {
     "first_seen": "2026-11-27T09:48:57.378480",
-    "last_seen": "2026-12-09T13:35:12.558845",
-    "mention_count": 2,
+    "last_seen": "2027-01-01T12:08:11.859075",
+    "mention_count": 4,
     "source": "channel_143"
   },
   "SAP": {
@@ -2478,8 +2478,8 @@
   },
   "PG": {
     "first_seen": "2026-12-28T11:07:44.683621",
-    "last_seen": "2026-12-28T11:07:44.683621",
-    "mention_count": 1,
+    "last_seen": "2027-01-01T12:08:11.859075",
+    "mention_count": 3,
     "source": "channel_143"
   },
   "CXMT": {
@@ -2509,6 +2509,12 @@
   "DHI": {
     "first_seen": "2026-12-31T08:59:46.620841",
     "last_seen": "2026-12-31T08:59:46.620841",
+    "mention_count": 1,
+    "source": "channel_143"
+  },
+  "ESS": {
+    "first_seen": "2027-01-01T12:08:09.903752",
+    "last_seen": "2027-01-01T12:08:09.903752",
     "mention_count": 1,
     "source": "channel_143"
   }
